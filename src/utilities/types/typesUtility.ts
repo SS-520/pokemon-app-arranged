@@ -69,6 +69,7 @@ export interface LsPokemon {
   img: string | null; // 表示用画像の可変部分URL
   difNm: string | null; // フォルムチェンジなど用
   showOder: number; //0:通常,11:メガ進化,21:大マックス,99:非表示（アローラぬしとか合言葉配布とか）
+  gRate: number; // メス率（0：オスのみ・8：メスのみ・-1：無性別）
 }
 
 // モーダル開閉

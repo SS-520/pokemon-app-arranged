@@ -21,7 +21,6 @@ import type {
   LsPokemon,
   PokedexNumber,
   setBoolean,
-  setNumber,
 } from '../types/typesUtility';
 
 import { progressNotifier } from './progressEvent'; // 進捗バー共有機能
@@ -210,11 +209,7 @@ export const loadPokemonProcess = async (
         signal,
       );
       // 取得したnewDataデータをfinalDataにマージして格納
-      finalData = applyPokemonUpdates(
-        pokedexNumArray,
-        newData,
-        queryClient,
-      );
+      finalData = applyPokemonUpdates(pokedexNumArray, newData, queryClient);
 
       // 失敗したIDはnewPendingPokemonArrayに詰める
       if (newData.failedList.length > 0) {
@@ -548,11 +543,12 @@ const getNowPokemonData = async (
   }
 
   // 成功値を変数に格納
-  const encountVersionsData: WithId<EncountVersion[]>[] = pokemonEncountVersions.value
-  
+  const encountVersionsData: WithId<EncountVersion[]>[] =
+    pokemonEncountVersions.value;
+
   console.log({ encountVersionsData });
 
-  console.log('')
+  console.log('');
 
   // ※matchで成否の処理後なので、全て成功後の型として扱う
   // 3つのAPIから取得した情報でオブジェクトの配列を作って返す
@@ -561,7 +557,7 @@ const getNowPokemonData = async (
     pokemonSpecies,
     pokemonForm,
     runNumbers,
-    encountVersionsData
+    encountVersionsData,
   );
 };
 
@@ -585,7 +581,7 @@ export async function getPokemonData<T>(
   runPokedexNumbers: number[],
   endPoint: string,
   signal: AbortSignal,
-  suffix?: string
+  suffix?: string,
 ): Promise<Result<T[], FetchError>>;
 
 // 2. suffix が 'encounters' の場合、WithId<T>[] を返す型定義
@@ -594,7 +590,7 @@ export async function getPokemonData<T>(
   runPokedexNumbers: number[],
   endPoint: string,
   signal: AbortSignal,
-  suffix: 'encounters' // 文字リテラルで厳密指定
+  suffix: 'encounters', // 文字リテラルで厳密指定
 ): Promise<Result<WithId<T>[], FetchError>>;
 
 // 実装本体
@@ -603,13 +599,9 @@ export async function getPokemonData<T>(
   endPoint: string,
   signal: AbortSignal,
   suffix?: string,
-): Promise<Result<(T|WithId<T>)[], FetchError>> {
-  const pokemonDetailResults: Result<(T|WithId<T>)[], FetchError> = await getPokemonDetail(
-    runPokedexNumbers,
-    endPoint,
-    signal,
-    suffix,
-  );
+): Promise<Result<(T | WithId<T>)[], FetchError>> {
+  const pokemonDetailResults: Result<(T | WithId<T>)[], FetchError> =
+    await getPokemonDetail(runPokedexNumbers, endPoint, signal, suffix);
   // 一連のfetch中にエラー発生⇒先に戻す
   if (pokemonDetailResults.isErr()) {
     const fetchError: FetchError = pokemonDetailResults.error;
@@ -655,8 +647,7 @@ const createBaseData = (
   //  （一致しない場合も一応考慮してfind処理で保険）
 
   /* ここからmapでrunNumbers配列の数だけループ処理 */
-  return runNumbers.map((num: number,index:number) => {
-
+  return runNumbers.map((num: number, index: number) => {
     /* 管理番号(num)に一致するpokemonDetailsのデータを取得 */
     // numPokemonDetailの格納変数を設定＋初期化
     let numPokemonDetail: PokemonDetail | undefined = undefined;
@@ -666,9 +657,9 @@ const createBaseData = (
     // idがrunNumbersと相違ない？（保険でチェック）
     if (tmpPokemonDetail && tmpPokemonDetail.id !== num) {
       console.warn('id不一致。findで再検索');
-      
+
       // ずれがあったらfindで再取得
-      tmpPokemonDetail = pokemonDetails.find((detail) => detail.id === num)
+      tmpPokemonDetail = pokemonDetails.find((detail) => detail.id === num);
     }
     // 値が存在すればnumPokemonDetailに格納して完了
     if (tmpPokemonDetail) {
@@ -677,32 +668,38 @@ const createBaseData = (
 
     //
     /* 管理番号(num)に一致するpokemonSpeciesのデータを取得 */
-   
+
     // speciesの格納変数を設定＋初期化
     let numPokemonSpecies: PokemonSpeciesDetail | undefined = undefined;
     // index番号で一旦決め打ち取得
-    let tmpPokemonSpecies: PokemonSpeciesDetail | undefined = pokemonSpecies[index];
+    let tmpPokemonSpecies: PokemonSpeciesDetail | undefined =
+      pokemonSpecies[index];
 
     // speciesのIDをnumPokemonDetailから取得
-    const expectedSpeciesId = numPokemonDetail ? getEndID([numPokemonDetail.species])[0] : undefined;
-
+    const expectedSpeciesId = numPokemonDetail
+      ? getEndID([numPokemonDetail.species])[0]
+      : undefined;
 
     // 取得したデータは存在してる？
     // idがnumPokemonDetail.speciesと相違ない？（保険でチェック）
-    if (tmpPokemonSpecies
-      && expectedSpeciesId !== undefined
-      && tmpPokemonSpecies.id !== expectedSpeciesId) {
+    if (
+      tmpPokemonSpecies &&
+      expectedSpeciesId !== undefined &&
+      tmpPokemonSpecies.id !== expectedSpeciesId
+    ) {
       console.warn('id不一致。findで再検索');
-      
+
       // ずれがあったらfindで再取得
-      tmpPokemonSpecies = pokemonSpecies.find((species) => species.id === expectedSpeciesId)
+      tmpPokemonSpecies = pokemonSpecies.find(
+        (species) => species.id === expectedSpeciesId,
+      );
     }
     // 値が存在すればnumPokemonSpeciesに格納して完了
     if (tmpPokemonSpecies) {
       numPokemonSpecies = tmpPokemonSpecies;
     }
 
-    // 
+    //
     /* 管理番号(num)に一致するpokemonFormのデータを取得 */
 
     // フォームデータの格納変数を設定＋初期化
@@ -712,18 +709,21 @@ const createBaseData = (
     let tmpPokemonForm: FormsDetail | undefined = pokemonForm[index];
 
     // formのIDをnumPokemonDetailから取得
-    const expectedFormId = numPokemonDetail ? getEndID(numPokemonDetail.forms)[0] : undefined;
-
+    const expectedFormId = numPokemonDetail
+      ? getEndID(numPokemonDetail.forms)[0]
+      : undefined;
 
     // 取得したデータは存在してる？
     // idがnumPokemonDetail.formsと相違ない？（保険でチェック）
-    if (tmpPokemonForm
-      && expectedFormId !== undefined
-      && tmpPokemonForm.id !== expectedFormId) {
+    if (
+      tmpPokemonForm &&
+      expectedFormId !== undefined &&
+      tmpPokemonForm.id !== expectedFormId
+    ) {
       console.warn('id不一致。findで再検索');
-      
+
       // ずれがあったらfindで再取得
-      tmpPokemonForm = pokemonForm.find((form) => form.id === expectedFormId)
+      tmpPokemonForm = pokemonForm.find((form) => form.id === expectedFormId);
     }
 
     // 値が存在すればnumPokemonFormに格納して完了
@@ -731,23 +731,25 @@ const createBaseData = (
       numPokemonForm = tmpPokemonForm;
     }
 
-
-    // 
+    //
     /* 管理番号(num)に一致するencountVersionsDataのデータを取得  */
 
     // 最終的に格納する変数を先に一旦初期化
     let numPokemonEncountVersion: number[] = [];
 
     // index番号で一旦決め打ち取得
-    let tmpVersions: WithId<EncountVersion[]> | undefined = encountVersionsData[index];
+    let tmpVersions: WithId<EncountVersion[]> | undefined =
+      encountVersionsData[index];
 
     // 取得したデータは存在してる？
     // idがrunNumbersと相違ない？（保険でチェック）
     if (tmpVersions && tmpVersions.id !== num) {
       console.warn('id不一致。findで再検索');
-      
+
       // ずれがあったらfindで再取得
-      tmpVersions = encountVersionsData.find((version) => version.id === num) as WithId<EncountVersion[]>;  // 型アサーションで確実に格納
+      tmpVersions = encountVersionsData.find(
+        (version) => version.id === num,
+      ) as WithId<EncountVersion[]>; // 型アサーションで確実に格納
     }
 
     // tmpVersionsが存在してたら必要な形式に加工して終了
@@ -755,7 +757,6 @@ const createBaseData = (
       // 目的のポケモンデータを取得したので加工
       numPokemonEncountVersion = formatEncountVersion(tmpVersions.data);
     }
- 
 
     // オブジェクトに詰める情報の変数宣言
     let setName: LsPokemon['name'] = null;
@@ -764,12 +765,13 @@ const createBaseData = (
     let setSpecies: LsPokemon['sp'] = 0;
     let setRegion: LsPokemon['region'] = [0];
     let setGeneration: LsPokemon['ge'] = 0;
-    let setEncountVersion: LsPokemon['ve'] = numPokemonEncountVersion;  // 初期化と加工済なのでそのまま格納
+    let setEncountVersion: LsPokemon['ve'] = numPokemonEncountVersion; // 初期化と加工済なのでそのまま格納
     let setIsGender: LsPokemon['isGen'] = Number(false);
     let setEgg: LsPokemon['egg'] = [0];
     let setImg: LsPokemon['img'] = null;
     let setDifNm: LsPokemon['difNm'] = null;
     let setShowOder: LsPokemon['showOder'] = 0;
+    let setGRate: LsPokemon['gRate'] = 0;
 
     // PokemonDetailの情報を詰める用に加工
     if (numPokemonDetail) {
@@ -849,6 +851,9 @@ const createBaseData = (
       if (numPokemonSpecies.gender_rate === 8) {
         setIsGender = Number(false);
       }
+
+      // オスメス確率を詰める
+      setGRate = numPokemonSpecies.gender_rate;
     }
 
     // FormsDetailの情報を詰める用に加工
@@ -885,8 +890,11 @@ const createBaseData = (
         if (setDifNm === null || isOnlyAlphabet(setDifNm)) {
           setDifNm = 'メガシンカ';
         }
-      } else if (numPokemonForm.form_name === 'gmax') {
-        // 巨大マックス？
+      } else if (
+        numPokemonForm.form_name === 'gmax' ||
+        numPokemonForm.form_name === 'eternamax'
+      ) {
+        // 巨大マックス？（ムゲンダイナはメガマックス）
         setShowOder = 21;
 
         // 言語判定：全部アルファベットなら定数を入れる
@@ -915,7 +923,6 @@ const createBaseData = (
       }
     }
 
-
     // 取得したデータから必要情報をオブジェクトに詰める
     const toLSObject: LsPokemon = {
       id: num,
@@ -931,6 +938,7 @@ const createBaseData = (
       img: setImg,
       difNm: setDifNm,
       showOder: setShowOder,
+      gRate: setGRate,
     };
 
     // 作成したオブジェクトを返す
@@ -1015,7 +1023,6 @@ const updateLsData = (regLsData: LsPokemon[]): void => {
   localStorage.setItem('pokeRegCount', regLsData.length.toString());
 };
 
-
 //
 //
 // APIから取得した大元の自然遭遇バージョン情報を整理する関数
@@ -1029,31 +1036,38 @@ const formatEncountVersion = (apiData: EncountVersion[]): number[] => {
   // データ ＞ version_details[] ＞version（目標オブジェクト）
   // version_detailsが配列
   //  ⇒version情報のみmapで取り出し、flatMapで1次元配列化
-   
+
   // 1. version_detailsの情報だけ抽出
   const version_details: VersionDetailInner[] = apiData
-    .map(arrayApiData => arrayApiData.version_details)
-    .flat();  // 二重配列にならないよう平坦化（一次元配列化）（※flatMapだとmapとfilterを同時に行える）
-  
+    .map((arrayApiData) => arrayApiData.version_details)
+    .flat(); // 二重配列にならないよう平坦化（一次元配列化）（※flatMapだとmapとfilterを同時に行える）
+
   // 2. version_details からversion情報のみ抽出
   //     ※抽出条件（filter）ではなく新規配列(map)作成
-  const versions: NameAndURL[] = version_details.map(versionDetail => versionDetail.version)
+  const versions: NameAndURL[] = version_details.map(
+    (versionDetail) => versionDetail.version,
+  );
 
   // 重複データ削除
   //  元データに影響を及ぼさないよう、新たな配列を生成して処理
   //  Mapのキーにはオブジェクトは使用できないため、[name, name]のように nameだけをキーにしている
-  const uniqueVersions: NameAndURL[] = Array.from(new Map(versions.map(version => [version.name, version])).values())
-  
+  const uniqueVersions: NameAndURL[] = Array.from(
+    new Map(versions.map((version) => [version.name, version])).values(),
+  );
+
   // uniqueVersionsからバージョンIDだけを抽出
-  const versionIds: number[] = getEndID(uniqueVersions)
-  
+  const versionIds: number[] = getEndID(uniqueVersions);
+
   // idをグローバル版から日本版に置き換え
-  const convertedJapaneseId: number[] = versionIds.flatMap(convertVersionIdToJapan)
-  
+  const convertedJapaneseId: number[] = versionIds.flatMap(
+    convertVersionIdToJapan,
+  );
+
   // 昇順にソート
-  const sortedJapaneseId: number[] = [...convertedJapaneseId].sort((idA, idB) => idA - idB)
+  const sortedJapaneseId: number[] = [...convertedJapaneseId].sort(
+    (idA, idB) => idA - idB,
+  );
 
   // 最終的な値を返す
   return sortedJapaneseId;
-
-}
+};
