@@ -482,16 +482,15 @@ export const getVersions = (
   ]
     // 戻り値convertVersionIdの空配列排除＋平坦化
     .flatMap((version) => {
-      const convertVersionId: PokedexData['vGroup'][number]['version'] = convertVersionIdToJapan(version.id)
-        // convertVersionIdToJapanの戻り値をconvertedIdとして使用
-        .map((convertedId) => (
-      {
-        ...version, // version配列のコピー（versionに変化なし）
-        id:convertedId, // 返す型のid要素だけ変換後を格納
-      }
-    ))
-    return convertVersionId;
-  });
+      const convertVersionId: PokedexData['vGroup'][number]['version'] =
+        convertVersionIdToJapan(version.id)
+          // convertVersionIdToJapanの戻り値をconvertedIdとして使用
+          .map((convertedId) => ({
+            ...version, // version配列のコピー（versionに変化なし）
+            id: convertedId, // 返す型のid要素だけ変換後を格納
+          }));
+      return convertVersionId;
+    });
 
   // 世代、id順にソート
   const sortedVersions: PokedexData['vGroup'][number]['version'] = [
@@ -521,7 +520,7 @@ export const getVersions = (
 };
 
 //
-// 
+//
 // バージョン一覧を取得
 // 流用元関数： utilityFunction.tsx > getVersions
 /**
@@ -603,9 +602,8 @@ export const formatUniqueVersionList = (
  * @returns number[] バージョンIDの配列
  * ※formatUniqueVersionList()の一部を独立化
  */
-export function convertVersionIdToJapan(versionId: number ): number[]{
+export function convertVersionIdToJapan(versionId: number): number[] {
   // console.log(versionId);
-
 
   // グローバル1,2（赤青）を弾く
   //  「無」として空配列を返す
@@ -619,14 +617,14 @@ export function convertVersionIdToJapan(versionId: number ): number[]{
   } else if (versionId === 46) {
     versionId = 2; // 日本版青
   }
-  
+
   // console.log(versionId);
-    // 結果を配列の要素として返す
-    return [versionId];
+  // 結果を配列の要素として返す
+  return [versionId];
 }
 
 //
-// 
+//
 /**
  * バージョン一覧を世代（generation）ごとにグループ化して返す純粋関数
  * @param versions: PokedexData['vGroup'][number]['version'] バージョン配列
@@ -648,7 +646,7 @@ export const groupVersionsByGeneration = (
 };
 
 //
-// 
+//
 /**
  * 地方一覧を取得し、重複を削除して返す純粋関数
  * @param pokedexData: PokedexData[] 図鑑データ
@@ -658,7 +656,9 @@ export const formatUniqueRegionList = (
   pokedexData: PokedexData[],
 ): PokedexData['region'][] => {
   // 地方オブジェクト一覧を取得
-  const regions: PokedexData['region'][] = pokedexData.map((data) => data.region);
+  const regions: PokedexData['region'][] = pokedexData.map(
+    (data) => data.region,
+  );
   // 重複削除（idをキーにする）
   const uniqueRegionMap = new Map<number, PokedexData['region']>();
   regions.forEach((region) => {
@@ -687,24 +687,57 @@ export function halfToFull(str: string): string {
     .toUpperCase() // まず小文字→大文字に揃える
     .replace(/[A-Z0-9\u003A\u0025]/g, (match: string): string => {
       const chr = match.charCodeAt(0) + 0xfee0; // 半角英数字に0xFEE0を足して全角に変換
-      // フォーマットを合わせて戻す
-      return String.fromCharCode(chr);
+      // フォーマットを戻す
+      const newStr: string = String.fromCharCode(chr);
+
+      // 半角カナを全角カナにする処理を施して戻す
+      // Unicode正規化形式NFKC使用
+      return newStr.normalize('NFKC');
     });
 }
+
+// 全角→半角変換
+export function FullToHalf(str: string): string {
+  return str.replace(/[０-９]/g, (s) => {
+    // 全角数字の文字コードから 0xFEE0（65248）を引くと半角数字の文字コードになる
+    return String.fromCharCode(s.charCodeAt(0) - 0xfee0);
+  });
+}
+
+// 数字以外全部消す
+export function cleanNumber(str: string): string {
+  return str
+    .replace(/[０-９]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xfee0))
+    .replace(/[^0-9]/g, '');
+}
+
+// 検索可能な記号一覧
+//  * \u30FB ⇒・
+//  * \u30FC ⇒ー
+//  * \u003A ⇒:
+//  * \uFF1A ⇒：
+//  * \u0025 ⇒%
+//  * \uFF05 ⇒％
+export const allowedSymbols = ['・', 'ー', '：', '%', '％'];
 
 /**
  * キーワード検索がOKな文字列か判定
  * @param str 判定対象の文字列
  * @returns boolean:true=OK, false=NG
- * \u30FB ⇒・
- * \u30FC ⇒ー
- * \u003A ⇒:
- * \uFF1A ⇒：
- * \u0025 ⇒%
- * \uFF05 ⇒％
+ * \u3041-\u3096：ひらがな
+ * \u30A1-\u30FA：カタカナ
  */
 export const isOKSearchString = (str: string): boolean => {
-  return /^[a-zA-Z0-9\u3041-\u3096\u30A1-\u30FA\u30FB\u30FC!?\u003A\uFF1A\u0025\uFF05]+$/.test(
-    str,
+  // 許可記号を「文字」として処理できるようエスケープ処理＋結合
+  const escapedSymbols = allowedSymbols
+    .map((symbol) => symbol.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'))
+    .join('');
+
+  // エスケープした記号＋ひらカタ英数字で許可文字列作成
+  const regex = new RegExp(
+    `^[a-zA-Z0-9\\u3041-\\u3096\\u30A1-\\u30FA${escapedSymbols}]+$`,
   );
+
+  // 入力文字列はOK？NG？
+  return regex.test(str);
 };
