@@ -21,6 +21,7 @@
   grid-template-columns: auto 1fr repeat(2, auto);
   grid-template-rows: 10vh auto;
   background-color: variable.$baseRed;
+  background-color: variables.$baseRed;
 
   header#navigation {
     grid-row: 1;
