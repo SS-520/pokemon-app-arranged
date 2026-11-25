@@ -277,7 +277,7 @@ export const searchPokemon = (
     // final
     // --------------------------------------------------
     // 全部OK！検索対象確定！
-    return result;
+    return true;
   });
 
   // 該当の有無を問わず結果を呼び出し元に返す
