@@ -240,6 +240,10 @@ dialog.searchModal {
       &.searchButton {
         background-color: #dd1e24;
         color: #fffcfc;
+        // 検索NG時
+        &.is-disabled {
+          background-color: #999;
+        }
       }
     }
   }
@@ -247,19 +251,28 @@ dialog.searchModal {
   /** 個別項目 */
   .searchContents {
     // キーワード検索欄
-    .searchKeyword {
-      width: 90%;
-      line-height: 2;
-      margin: 10px 5px;
-      padding: 2px;
-      border: 1px solid #333;
-      border-radius: 3px;
-      background-color: #fffcfc;
+    .keywordContents {
+      .searchKeyword {
+        width: 90%;
+        line-height: 2;
+        margin: 10px 5px;
+        padding: 2px;
+        border: 1px solid #333;
+        border-radius: 3px;
+        background-color: #fffcfc;
 
-      // タブレット以上用設定
-      @include media.media(tb) {
-        font-size: 1.75vh;
-        margin: 7px 5px;
+        // タブレット以上用設定
+        @include media.media(tb) {
+          font-size: 1.75vh;
+          margin: 7px 5px;
+        }
+      }
+      .keywordAlert {
+        width: 95%;
+        margin: 0 auto;
+        color: #dd1e24;
+        font-size: 0.85em;
+        font-weight: bold;
       }
     }
 

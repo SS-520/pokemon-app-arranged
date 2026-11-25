@@ -21,13 +21,13 @@ const SearchButton = ({
   onReset,
 }: SearchButtonProps): React.ReactNode => {
   // contextでデータを受け取る
-  const { pokemonAllData, setSearchResults } = usePokemonData();
+  const { pokemonAllData, pokedexData, setSearchResults } = usePokemonData();
+
+  // 検索OK状態？（キーワードにNGないか）
+  const isSearchAllowed: boolean = condition.isKeywordAllowed;
 
   /* リセットボタン押下処理 */
   const handleResetClick = (): void => {
-    // Contextの検索結果をnullに戻す（これにより、App.tsx側で全件表示に切り替わる）
-    setSearchResults(null);
-
     // フォームの入力・選択を初期化する親の関数を実行
     if (onReset) {
       onReset();
@@ -36,16 +36,40 @@ const SearchButton = ({
 
   /* 検索ボタン押下処理 */
   const handleSearchClick = (): void => {
+    // 0. NG文字はないかな？
+    if (!isSearchAllowed) {
+      // ある⇒input#searchKeywordにジャンプ
+      const targetInput: HTMLElement | null =
+        document.getElementById('searchKeyword');
+
+      // targetInputが間違いなく存在してる
+      if (targetInput) {
+        targetInput.focus(); // NG箇所にジャンプして注釈を見せる
+      }
+      return; // 検索NGなのでここで終了
+    }
+
     // 1. フィルタリング実行
-    const results: LsPokemon[] = searchPokemon(pokemonAllData, condition);
+    const results: LsPokemon[] = searchPokemon(
+      pokemonAllData,
+      pokedexData,
+      condition,
+    );
 
-    // 2. 結果をcontextに保存・更新
-    //  ⇒App.tsxのdisplayPokemonDataが更新される
-    setSearchResults(results);
+    // 2. 結果の有無（配列の中身の有無）で処理分岐
+    // --- 該当ポケモン有 ---
+    if (results.length > 0) {
+      // 2-1. 結果をcontextに保存・更新
+      //  ⇒App.tsxのdisplayPokemonDataが更新される
+      setSearchResults(results);
 
-    // 3. モーダルを閉じる（引数で受け取った関数を呼び出し）
-    if (onClose) {
-      onClose();
+      // 2-2. モーダルを閉じる（引数で受け取った関数を呼び出し）
+      if (onClose) {
+        onClose();
+      }
+    } else {
+      // 註だけ表示して何もしない
+      alert('該当するポケモン無し');
     }
   };
 
@@ -56,7 +80,7 @@ const SearchButton = ({
         全リセット
       </button>
       <button
-        className='searchButton'
+        className={`searchButton ${isSearchAllowed ? '' : 'is-disabled'}`}
         type='button'
         onClick={handleSearchClick}
       >

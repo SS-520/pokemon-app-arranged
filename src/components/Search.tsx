@@ -143,13 +143,21 @@ const Search = ({ ref }: SearchProps) => {
                 keywordMatchType: newType,
               }))
             }
+            onKeywordAllowed={(
+              newAllowed: SearchConditions['isKeywordAllowed'],
+            ) =>
+              setCondition((prevType) => ({
+                ...prevType,
+                isKeywordAllowed: newAllowed,
+              }))
+            }
           />
 
           {/* 性別差分選択 */}
           <SearchGenderFilter
-            genderDiff={condition.genderDiff}
-            onGenderDiffChange={(newDiff: SearchConditions['genderDiff']) =>
-              setCondition((preVal) => ({ ...preVal, genderDiff: newDiff }))
+            genderData={condition.genderData}
+            onGenderDataChange={(newDiff: SearchConditions['genderData']) =>
+              setCondition((preVal) => ({ ...preVal, genderData: newDiff }))
             }
           />
 

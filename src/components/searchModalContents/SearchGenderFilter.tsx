@@ -7,14 +7,14 @@ import type { SearchConditions } from '../../contexts/SearchConditions';
 
 // props
 interface SearchGenderFilterProps {
-  genderDiff: SearchConditions['genderDiff'];
-  onGenderDiffChange: (newDiff: SearchConditions['genderDiff']) => void;
+  genderData: SearchConditions['genderData'];
+  onGenderDataChange: (newDiff: SearchConditions['genderData']) => void;
 }
 
 // 本体
 const SearchGenderFilter = ({
-  genderDiff,
-  onGenderDiffChange,
+  genderData,
+  onGenderDataChange,
 }: SearchGenderFilterProps): React.ReactNode => {
   return (
     <section
@@ -24,21 +24,21 @@ const SearchGenderFilter = ({
       aria-labelledby='searchGenderTitle'
     >
       <h3 className='areaAppTitle genderTitle' id='searchGenderTitle'>
-        <IoMdMale aria-hidden='true' />
-        <IoMdFemale aria-hidden='true' />
-        差分
+        <IoMdMale role='img' aria-label='オス' />
+        <IoMdFemale role='img' aria-label='メス' />
+        情報
       </h3>
       <div
         className='areaAppContents genderContents'
         role='radiogroup'
-        aria-label='性別差分選択'
+        aria-label='性別情報選択'
       >
         <label className='method'>
           <input
             type='radio'
             name='gender'
-            checked={genderDiff === 'all'}
-            onChange={() => onGenderDiffChange('all')}
+            checked={genderData === 'all'}
+            onChange={() => onGenderDataChange('all')}
           />
           全て
         </label>
@@ -46,19 +46,48 @@ const SearchGenderFilter = ({
           <input
             type='radio'
             name='gender'
-            checked={genderDiff === 'hasDiff'}
-            onChange={() => onGenderDiffChange('hasDiff')}
-          />{' '}
+            checked={genderData === 'hasDiff'}
+            onChange={() => onGenderDataChange('hasDiff')}
+          />
           差分有
         </label>
         <label className='method'>
           <input
             type='radio'
             name='gender'
-            checked={genderDiff === 'noDiff'}
-            onChange={() => onGenderDiffChange('noDiff')}
+            checked={genderData === 'noDiff'}
+            onChange={() => onGenderDataChange('noDiff')}
           />{' '}
           差分無
+        </label>
+        <label className='method'>
+          <input
+            type='radio'
+            name='gender'
+            checked={genderData === 'maleOnly'}
+            onChange={() => onGenderDataChange('maleOnly')}
+          />
+          <IoMdMale role='img' aria-label='オス' />
+          のみ
+        </label>
+        <label className='method'>
+          <input
+            type='radio'
+            name='gender'
+            checked={genderData === 'femaleOnly'}
+            onChange={() => onGenderDataChange('femaleOnly')}
+          />
+          <IoMdFemale role='img' aria-label='メス' />
+          のみ
+        </label>
+        <label className='method'>
+          <input
+            type='radio'
+            name='gender'
+            checked={genderData === 'unknown'}
+            onChange={() => onGenderDataChange('unknown')}
+          />
+          不明
         </label>
       </div>
     </section>

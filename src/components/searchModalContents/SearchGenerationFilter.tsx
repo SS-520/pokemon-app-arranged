@@ -24,11 +24,12 @@ const SearchGenerationFilter = ({
   // 検索対象押下時のハンドラ
   const handleGenerationChange = (checkedGenerationId: number) => {
     // 押下結果のID配列（解除true/追加false）
-    const newGenerations: SearchConditions['regions'] = generations.includes(
-      checkedGenerationId,
-    )
-      ? generations.filter((generations) => generations !== checkedGenerationId) // 解除
-      : [...generations, checkedGenerationId]; // 追加
+    const newGenerations: SearchConditions['generations'] =
+      generations.includes(checkedGenerationId)
+        ? generations.filter(
+            (generations) => generations !== checkedGenerationId,
+          ) // 解除
+        : [...generations, checkedGenerationId]; // 追加
 
     // 結果で更新
     onGenerationsChange(newGenerations);
