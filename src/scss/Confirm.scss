@@ -18,7 +18,7 @@ dialog.confirm {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #dd1e24;
+    color: variable.$baseRed;
   }
   .attention {
     margin: 0 auto;
@@ -75,7 +75,7 @@ dialog.confirm {
         height: 2.5em;
         border-radius: 0.5em;
         border: none;
-        background-color: #dd1e24;
+        background-color: variable.$baseRed;
         color: #fff;
         font-weight: bold;
         cursor: pointer;
