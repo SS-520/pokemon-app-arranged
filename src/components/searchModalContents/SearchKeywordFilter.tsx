@@ -1,6 +1,6 @@
 // キーワード検索
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   initialSearchConditions,
   type SearchConditions,
@@ -49,11 +49,15 @@ const SearchKeywordFilter = ({
   /**
    * キーワード初期化処理
    */
-  const initializeKeyword = (): void => {
+  const initializeProcess = (type: 'mode' | 'value'): void => {
     setIsNGKeyword(false); // 注意表示解除
     setAlertText(''); // 注意表示初期化
-    onKeywordChange(initialSearchConditions.keyword); // 検索モードを変えたので初期化
     onKeywordAllowed(true); // キーワードが空＝NGワードが無いので検索OK
+
+    // 検索モードの切り替え時はキーワードの初期化も行う
+    if (type === 'mode') {
+      onKeywordChange(initialSearchConditions.keyword); // 検索モードを変えたので初期化
+    }
   };
 
   /**
@@ -63,17 +67,17 @@ const SearchKeywordFilter = ({
     if (event.target.id === 'searchName') {
       setKeywordPlaceholder('フシギダネ ふしぎだね（ひら・カタ対応）');
       onMatchTypeChange('name'); // 検索タイプをNameに変更してSearchButtonに渡す情報と連動
-      initializeKeyword(); // キーワード・注意を初期化
+      initializeProcess('mode'); // キーワード・注意を初期化
       //
     } else if (event.target.id === 'searchDexNo') {
       setKeywordPlaceholder('1');
       onMatchTypeChange('dexNo'); // 検索タイプをdexNoに変更してSearchButtonに渡す情報と連動
-      initializeKeyword(); // キーワード・注意を初期化
+      initializeProcess('mode'); // キーワード・注意を初期化
       //
     } else if (event.target.id === 'searchFormName') {
       setKeywordPlaceholder('アローラ キョダイマックス メガ（ひら・カタ対応）');
       onMatchTypeChange('form'); // 検索タイプをFormに変更してSearchButtonに渡す情報と連動
-      initializeKeyword(); // キーワード・注意を初期化
+      initializeProcess('mode'); // キーワード・注意を初期化
       //
     }
   };
@@ -81,10 +85,14 @@ const SearchKeywordFilter = ({
   /**
    * 文字列チェック
    */
-  const checkValidity = (val: string) => {
+  const checkValidity = (val: string): void => {
     // 検索でOKな文字列かチェック（全削除＝空もOK）
-    if (val === '' || isOKSearchString(val)) {
-      // 第一関門OK!
+    if (val === '') {
+      // 空⇒NG処理のみ初期化して終了
+      initializeProcess('value');
+      return;
+    } else if (isOKSearchString(val)) {
+      // 中身がある＋第一関門OK!
 
       // 図鑑番号なら数字以外NGのチェック
       if (matchType === 'dexNo') {
@@ -93,10 +101,11 @@ const SearchKeywordFilter = ({
 
         // 半角変換結果は「数字」かな？
         if (isNaN(Number(FullToHalf(convertInputValue)))) {
-          // 数字じゃない！→NG
+          // 数字じゃない！→NG処理して終了
           setAlertText('図鑑番号は数字で入力してください');
           setIsNGKeyword(true);
-          return onKeywordAllowed(false); //検索NGモード
+          onKeywordAllowed(false); //検索NGモード
+          return;
         }
       }
 
@@ -104,18 +113,43 @@ const SearchKeywordFilter = ({
 
       // onKeywordChange(val);
     } else {
-      // NG
+      // NG処理して終了
       setAlertText(
         `検索可能な文字列はひらがな/カタカナ/英数字/記号（${allowedSymbols.join(', ')}）です`,
       );
       setIsNGKeyword(true);
-      return onKeywordAllowed(false); //検索NGモード
+      onKeywordAllowed(false); //検索NGモード
+      return;
     }
 
     // ここまでNG無し（setIsNGKeyword:false）
-    setIsNGKeyword(false); // 注意表示解除
-    setAlertText(''); // 注意表示初期化
-    return onKeywordAllowed(true); // 検索OKモード
+    // NG処理の初期化
+    initializeProcess('value');
+  };
+
+  /**
+   * 入力モード処理
+   */
+
+  // 同期的に変換状況のフラグの管理をするref設定
+  //  false:変換状態じゃない true:変換中
+  const isComposingRef = useRef<boolean>(false);
+
+  // フラグを「変換中」に変更する関数
+  const handleCompositionStart = () => {
+    isComposingRef.current = true;
+  };
+
+  // フラグの「変換中」を終了＋文字列バリエーション処理
+  const handleCompositionEnd = (
+    event: React.CompositionEvent<HTMLInputElement>,
+  ): void => {
+    // 「変換中」解除
+    isComposingRef.current = false;
+    // 確定した文字列の中身をチェック
+    //  発火したinputのvalueが引数
+    //  ※valueが空でもcheckValidity内で初期化処理が行われるだけ
+    checkValidity(event.currentTarget.value);
   };
 
   /**
@@ -125,15 +159,14 @@ const SearchKeywordFilter = ({
     event: React.ChangeEvent<HTMLInputElement>,
   ): void => {
     const inputValue: string = event.target.value; // inputの値
-    // 文字列が変換中かチェック
-    const isComposing: boolean = (event.nativeEvent as InputEvent).isComposing; // 変換中？（変換中true）
 
     // 入力値はOKでもNG有でも一旦画面に表示する
     // ⇒変数keywordの中身変更
     onKeywordChange(inputValue);
 
-    // 変換中じゃない（確定後）＋空欄じゃない⇒文字列チェック
-    if (inputValue !== '' && !isComposing) {
+    // 変換中でない(false)⇒文字列チェック
+    // ※valueが空⇒checkValidity内で初期化処理
+    if (!isComposingRef.current) {
       checkValidity(inputValue);
     }
   };
@@ -191,7 +224,9 @@ const SearchKeywordFilter = ({
           value={keyword}
           pattern={inputPattern}
           inputMode={inputMode}
-          onChange={handleKeywordChange}
+          onChange={handleKeywordChange} // スマホ・直接入力・コピペ・削除
+          onCompositionStart={handleCompositionStart} // 日本語変換開始時
+          onCompositionEnd={handleCompositionEnd} // 日本語変換終了時
         />
         {isNGKeyword ? <p className='keywordAlert'>{alertText}</p> : null}
       </div>
