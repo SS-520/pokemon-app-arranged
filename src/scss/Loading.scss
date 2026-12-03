@@ -27,6 +27,7 @@ div.loading {
 
   .loadImg {
     width: 20vw;
+    height: auto;
     animation: korokoro 2.5s linear 0s infinite;
 
     @include media.media('pc') {
@@ -35,7 +36,9 @@ div.loading {
   }
 
   p {
-    font-family: 'Petit Formal Script', cursive, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    font-family:
+      'Petit Formal Script', cursive, system-ui, Avenir, Helvetica, Arial,
+      sans-serif;
     font-weight: bold;
   }
 }

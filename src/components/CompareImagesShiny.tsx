@@ -32,6 +32,8 @@ function CompareImagesShiny({ images, name }: CompareImagesShinyProps) {
         src={isShiny ? images.shinyImg : images.defaultImg}
         alt={`${isShiny ? '色違い' : '通常'}の${name}の画像`}
         className='compareImg'
+        width={512}
+        height={512}
       />
       <ToggleSwitch
         isChecked={isShiny}

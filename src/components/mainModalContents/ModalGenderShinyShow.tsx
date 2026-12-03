@@ -41,13 +41,23 @@ const ModalGenderShinyDiff = ({
               <figcaption>
                 <IoMdMale />
               </figcaption>
-              <img src={images.defaultImg} alt={`${name}・オスの画像`} />
+              <img
+                src={images.defaultImg}
+                alt={`${name}・オスの画像`}
+                width={512}
+                height={512}
+              />
             </figure>
             <figure className='detail female'>
               <figcaption>
                 <IoMdFemale />
               </figcaption>
-              <img src={images.femaleImg} alt={`${name}・メスの画像`} />
+              <img
+                src={images.femaleImg}
+                alt={`${name}・メスの画像`}
+                width={512}
+                height={512}
+              />
             </figure>
           </div>
           <hr />
@@ -57,7 +67,12 @@ const ModalGenderShinyDiff = ({
                 <BsStars />
                 <IoMdMale />
               </figcaption>
-              <img src={images.shinyImg} alt={`${name}・オスの色違い画像`} />
+              <img
+                src={images.shinyImg}
+                alt={`${name}・オスの色違い画像`}
+                width={512}
+                height={512}
+              />
             </figure>
             <figure className='shiny female'>
               <figcaption>
@@ -67,6 +82,8 @@ const ModalGenderShinyDiff = ({
               <img
                 src={images.shinyFemaleImg}
                 alt={`${name}・メスの色違い画像`}
+                width={512}
+                height={512}
               />
             </figure>
           </div>
@@ -78,14 +95,24 @@ const ModalGenderShinyDiff = ({
           <div className='commonImg'>
             <figure className='detail male'>
               <figcaption>通常</figcaption>
-              <img src={images.defaultImg} alt={`${name}の画像`} />
+              <img
+                src={images.defaultImg}
+                alt={`${name}の画像`}
+                width={512}
+                height={512}
+              />
             </figure>
             <figure className='shiny male'>
               <figcaption>
                 <BsStars />
                 色違い
               </figcaption>
-              <img src={images.shinyImg} alt={`${name}の色違い画像`} />
+              <img
+                src={images.shinyImg}
+                alt={`${name}の色違い画像`}
+                width={512}
+                height={512}
+              />
             </figure>
           </div>
         </React.Fragment>
@@ -100,14 +127,24 @@ const ModalGenderShinyDiff = ({
                 <IoMdMale />
                 <IoMdFemale />
               </figcaption>
-              <img src={noImage} alt={`未登録の${name}の画像`} />
+              <img
+                src={noImage}
+                alt={`未登録の${name}の画像`}
+                width={475}
+                height={475}
+              />
             </figure>
             <figure className='shiny male'>
               <figcaption>
                 <BsStars /> <IoMdMale />
                 <IoMdFemale />
               </figcaption>
-              <img src={noImage} alt={`未登録の${name}の色違い画像`} />
+              <img
+                src={noImage}
+                alt={`未登録の${name}の色違い画像`}
+                width={475}
+                height={475}
+              />
             </figure>
           </div>
         </React.Fragment>

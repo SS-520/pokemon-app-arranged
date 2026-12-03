@@ -80,7 +80,7 @@ const SearchTypeFilter = ({
             checked={selectedTypes.includes(type.number)} // 選択済みの配列に現在のtype.numberが含まれていればチェックtrue
             onChange={() => handleTypeChange(type.number)} // クリック時に発火
           />
-          <img src={type.imgURL} alt={type.name} />
+          <img src={type.imgURL} alt={type.name} width={200} height={40} />
         </label>
       );
     });

@@ -55,6 +55,8 @@ const ModalVariation = ({
                     }
                     alt={`${variation.formName}の画像`}
                     className='formImg'
+                    width={475}
+                    height={475}
                     loading='lazy' // 表示されるまで読み込まない
                     decoding='async' // 裏で準備するからメイン処理を邪魔しない
                   />
@@ -76,6 +78,8 @@ const ModalVariation = ({
                     src={form.img !== '' ? commonImgURL + form.img : noImage}
                     className='formImg'
                     alt={`${form.formName}の画像`}
+                    width={96}
+                    height={96}
                     loading='lazy' // 表示されるまで読み込まない
                     decoding='async' // 裏で準備するからメイン処理を邪魔しない
                   />

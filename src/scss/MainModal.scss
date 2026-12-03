@@ -97,6 +97,7 @@ dialog.mainModal {
     // 画像の基本設定
     img {
       width: 100%;
+      height: auto;
       object-fit: contain;
     }
 
@@ -204,6 +205,7 @@ dialog.mainModal {
 
         img.type {
           width: 45%;
+          height: auto;
           object-fit: contain;
         }
       }
@@ -333,6 +335,7 @@ dialog.mainModal {
 
         img {
           margin: 5px;
+          height: auto;
         }
       }
     }
