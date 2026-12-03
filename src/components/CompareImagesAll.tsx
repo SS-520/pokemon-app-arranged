@@ -53,6 +53,8 @@ function CompareImagesAll({ images, name }: CompareImagesAllProps) {
           src={isGender ? images.femaleImg! : images.defaultImg}
           alt={`${isGender ? 'メス' : 'オス'}の${name}の画像`}
           className='compareImg'
+          width={512}
+          height={512}
         />
         <ToggleSwitch
           isChecked={isGender}
@@ -60,7 +62,7 @@ function CompareImagesAll({ images, name }: CompareImagesAllProps) {
           ariaLabel='性別切り替えトグル'
           beforeIcon={<IoMdMale />}
           afterIcon={<IoMdFemale />}
-        />  
+        />
       </React.Fragment>
     );
   };
@@ -73,6 +75,8 @@ function CompareImagesAll({ images, name }: CompareImagesAllProps) {
           src={isShiny ? images.shinyImg : images.defaultImg}
           alt={`${isShiny ? '色違い' : '通常'}の${name}の画像`}
           className='compareImg'
+          width={512}
+          height={512}
         />
         <ToggleSwitch
           isChecked={isShiny}

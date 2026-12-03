@@ -46,7 +46,7 @@ dialog.searchModal {
       font-weight: bold;
       color: white;
 
-      background-color: #dd1e24;
+      background-color: variables.$baseRed;
 
       // タブレット以上用設定
       @include media.media(tb) {
@@ -120,7 +120,7 @@ dialog.searchModal {
 
             &:has(> input:checked) {
               background-color: #1e90ff; // チェック有
-              color: #fffcfc; // チェック有
+              color: variables.$searchWhite; // チェック有
             }
           }
         }
@@ -136,7 +136,7 @@ dialog.searchModal {
 
             &:has(> input:checked) {
               background-color: #2c7c2c; // チェック有
-              color: #fffcfc; // チェック有
+              color: variables.$searchWhite; // チェック有
             }
           }
         }
@@ -180,8 +180,8 @@ dialog.searchModal {
         /* チェックマークの形状定義 */
         width: 8px; /* チェックマークの幅 */
         height: 14px; /* チェックマークの高さ */
-        border-right: 3px solid variables.$checkmarlColor; /* 右辺の線 */
-        border-bottom: 3px solid variables.$checkmarlColor; /* 下辺の線 */
+        border-right: 3px solid variables.$checkmarkColor; /* 右辺の線 */
+        border-bottom: 3px solid variables.$checkmarkColor; /* 下辺の線 */
 
         /* アニメーション設定 */
         opacity: 0; /* 初期状態は透明（非表示） */
@@ -198,8 +198,8 @@ dialog.searchModal {
     }
 
     label.method:has(> input:checked) {
-      background-color: #dd1e24; // 背景を赤に
-      color: #fffcfc; // 文字を白くする
+      background-color: variables.$baseRed; // 背景を赤に
+      color: variables.$searchWhite; // 文字を白くする
 
       /* チェック状態時のスタイル変更 */
       &::before {
@@ -233,13 +233,17 @@ dialog.searchModal {
       z-index: 1;
 
       &.resetButton {
-        border: #dd1e24 1px solid;
+        border: variables.$baseRed 1px solid;
         background-color: transparent;
-        color: #dd1e24;
+        color: variables.$baseRed;
       }
       &.searchButton {
-        background-color: #dd1e24;
-        color: #fffcfc;
+        background-color: variables.$baseRed;
+        color: variables.$searchWhite;
+        // 検索NG時
+        &.is-disabled {
+          background-color: #999;
+        }
       }
     }
   }
@@ -247,19 +251,28 @@ dialog.searchModal {
   /** 個別項目 */
   .searchContents {
     // キーワード検索欄
-    .searchKeyword {
-      width: 90%;
-      line-height: 2;
-      margin: 10px 5px;
-      padding: 2px;
-      border: 1px solid #333;
-      border-radius: 3px;
-      background-color: #fffcfc;
+    .keywordContents {
+      .searchKeyword {
+        width: 90%;
+        line-height: 2;
+        margin: 10px 5px;
+        padding: 2px;
+        border: 1px solid #333;
+        border-radius: 3px;
+        background-color: variables.$searchWhite;
 
-      // タブレット以上用設定
-      @include media.media(tb) {
-        font-size: 1.75vh;
-        margin: 7px 5px;
+        // タブレット以上用設定
+        @include media.media(tb) {
+          font-size: 1.75vh;
+          margin: 7px 5px;
+        }
+      }
+      .keywordAlert {
+        width: 95%;
+        margin: 0 auto;
+        color: variables.$baseRed;
+        font-size: 0.85em;
+        font-weight: bold;
       }
     }
 
@@ -287,6 +300,7 @@ dialog.searchModal {
         // 画像のサイズ
         img {
           width: 100%;
+          height: auto;
         }
       }
     }

@@ -149,6 +149,8 @@ export const renderMainModal = (
             src={mainImage}
             alt={`${mainImageAltComment}の画像`}
             className='modalMainImage'
+            width={475}
+            height={475}
           />
         </figure>
         <p className='genus'>{pokemonGenus ? pokemonGenus.genus : ''}</p>

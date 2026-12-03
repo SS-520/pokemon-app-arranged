@@ -15,6 +15,7 @@
 
     .cardImg {
       width: 80%;
+      height: auto;
       text-align: center;
     }
 
@@ -36,6 +37,7 @@
 
       img {
         width: 47.5%;
+        height: auto;
       }
     }
   }
@@ -64,6 +66,7 @@
       grid-column: 1;
       grid-row: 1 / -1;
       margin: 0 auto;
+      width: auto;
       height: 90%;
       object-fit: contain;
     }
@@ -119,6 +122,7 @@
 
       img {
         width: 35%;
+        height: auto;
         margin-right: 10px;
         object-fit: contain;
 

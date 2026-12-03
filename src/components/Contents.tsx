@@ -8,7 +8,10 @@ import React, {
 import { Pagination, Stack } from '@mui/material'; //ページング
 
 // 呼び出し関数・型
-import type { LsPokemon, MainModalHandle } from '../utilities/types/typesUtility';
+import type {
+  LsPokemon,
+  MainModalHandle,
+} from '../utilities/types/typesUtility';
 import { showDetail } from '../utilities/function/renderFunction';
 
 // CSS呼び出し
@@ -24,10 +27,7 @@ interface ContentsProps {
   displayNum: number;
   displayType: boolean;
 }
-function Contents({
-  displayNum,
-  displayType,
-}: ContentsProps) {
+function Contents({ displayNum, displayType }: ContentsProps) {
   /* 各種設定宣言 */
 
   // contextでpokemonAllDataを取得
@@ -84,7 +84,10 @@ function Contents({
     const endNum: number = displayNum * page;
 
     // ページ移動の時は開始番号を変更
-    const currentDisplayData = (displayPokemonData || []).slice(startNum, endNum);
+    const currentDisplayData = (displayPokemonData || []).slice(
+      startNum,
+      endNum,
+    );
     return currentDisplayData.map((pokemon: LsPokemon) => (
       <button
         key={pokemon.id}
@@ -113,14 +116,12 @@ function Contents({
   // 表示件数が変更/表示ポケモン変更⇒必ず最初のページに戻す（2回目以降のマウント）
   // ※ブラウザが描画する前に実行したい（旧画面のチラつき防止）→useLayoutEffect使用
   useLayoutEffect(() => {
-
     const isNumChanged: boolean = prevDisplayNumRef.current !== displayNum;
     const isDataChanged: boolean = prevDataRef.current !== displayPokemonData;
 
     // 初回は両方とも一致しているのでここをスルー
     // ⇒2回目以降に表示件数か表示ポケモン群に変更があったらページを1に戻す
     if (isNumChanged || isDataChanged) {
-
       prevDisplayNumRef.current = displayNum; // 表示件数のデータ更新
       prevDataRef.current = displayPokemonData; // 表示ポケモン群のデータ更新
 
@@ -135,7 +136,6 @@ function Contents({
       behavior: 'instant',
       block: 'start',
     });
-
   }, [page, displayNum]);
 
   /* 描画内容 */
@@ -174,12 +174,10 @@ function Contents({
           ref={modalRef}
           pokemon={selectPokemon}
           onClose={() => setSelectPokemon(null)}
-          onSelectPokemon={setSelectPokemon}  // Modalの中でポケモンを選択した際にselectPokemonを更新(setSelectPokemon)するための関数を渡す
+          onSelectPokemon={setSelectPokemon} // Modalの中でポケモンを選択した際にselectPokemonを更新(setSelectPokemon)するための関数を渡す
           key={selectPokemon.id}
         />
-      ) : (
-        null
-      )}
+      ) : null}
     </React.Fragment>
   );
 }

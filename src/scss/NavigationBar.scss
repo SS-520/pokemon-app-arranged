@@ -10,7 +10,6 @@
 
 // スタイル記述
 .headArea {
-
   // nav要素はCSS上無効にしたい
   nav {
     display: contents;
@@ -21,7 +20,7 @@
   display: grid;
   grid-template-columns: auto 1fr repeat(2, auto);
   grid-template-rows: 10vh auto;
-  background-color: #dd1e24;
+  background-color: variables.$baseRed;
 
   header#navigation {
     grid-row: 1;
@@ -34,7 +33,6 @@
       font-family: 'Dela Gothic One', sans-serif;
       color: #fff2f2;
       font-size: 1.75rem;
-      padding-right: 10vw;
       @include mixins.itemCenter;
 
       // タブレット用設定
@@ -44,13 +42,26 @@
 
       // PC用設定
       @include media.media('pc') {
-        padding-right: 0;
         font-size: 4vh;
       }
 
+      figure {
+        margin-block-start: 0;
+        margin-block-end: 0;
+        margin-inline-start: 0;
+        margin-inline-end: 0;
+        text-align: center;
+      }
+
       .titleLogo {
-        width: 15%;
-        margin-right: 3px;
+        margin-top: 3%;
+        width: 55%;
+        height: auto;
+
+        // タブレット用設定
+        @include media.media('tb') {
+          width: 65%;
+        }
       }
     }
   }
@@ -89,7 +100,7 @@
       @include media.media('tb') {
         font-size: 3.5vh;
       }
-        .iconText {
+      .iconText {
         margin-top: -10px;
       }
     }
@@ -98,7 +109,7 @@
       font-size: 1.25em;
       padding-right: 5px;
 
-            // タブレット以上
+      // タブレット以上
       @include media.media('tb') {
         font-size: 2.75vh;
       }

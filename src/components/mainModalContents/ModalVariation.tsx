@@ -20,19 +20,26 @@ interface ModalVariationProps {
 const ModalVariation = ({
   variation,
 }: ModalVariationProps): React.ReactNode => {
-  // 描画処理
-  const setVariation = (variation: {
-    variationResults: DiffFormsSpecies[];
-    formsResults: DiffForms[];
-  }): React.ReactNode | null => {
-    // 引数を分解
-    const variations: DiffFormsSpecies[] = variation.variationResults;
-    const forms: DiffForms[] = variation.formsResults;
+  // 引数を分解
+  const variations: DiffFormsSpecies[] = variation.variationResults;
+  const forms: DiffForms[] = variation.formsResults;
 
-    // variationResultsとformsResultsの両方がある場合
-    if (variations.length > 0 && forms.length > 0) {
-      return (
-        <React.Fragment>
+  // 対象の中身はある？
+  const hasVariations = variations.length > 0;
+  const hasForms = forms.length > 0;
+
+  // 中身が無ければ何もしない
+  if (!hasVariations && !hasForms) return null;
+
+  // --- ここからは中身があるとき ---
+
+  // 中身があったら描画
+  return (
+    <section className='variation maskingTapeStyleBase'>
+      <h3 className='variationTitle title maskingTapeStyleTitle'>別フォーム</h3>
+      <div className='variationDetail'>
+        {/* hasVariationsがtrueなら描画（短絡評価を活用） */}
+        {hasVariations && (
           <ul className='groupVariation'>
             {variations.map((variation, varIndex) => (
               <li key={varIndex}>
@@ -41,9 +48,15 @@ const ModalVariation = ({
                     {variation.formName}
                   </figcaption>
                   <img
-                    src={commonImgURL + variation.img}
-                    className='formImg'
+                    src={
+                      variation.img !== ''
+                        ? commonImgURL + variation.img
+                        : noImage
+                    }
                     alt={`${variation.formName}の画像`}
+                    className='formImg'
+                    width={475}
+                    height={475}
                     loading='lazy' // 表示されるまで読み込まない
                     decoding='async' // 裏で準備するからメイン処理を邪魔しない
                   />
@@ -51,16 +64,22 @@ const ModalVariation = ({
               </li>
             ))}
           </ul>
-          <hr />
+        )}
+        {/* hasVariations,hasForms両trueならhr描画 */}
+        {hasVariations && hasForms && <hr />}
+        {/* hasFormsがtrueなら描画 */}
+        {hasForms && (
           <ul className='groupForm'>
             {forms.map((form, formIndex) => (
               <li key={formIndex}>
-                <figure className='form' data-id={form.order}>
+                <figure className='form' data-id-form={form.order}>
                   <figcaption className='formName'>{form.formName}</figcaption>
                   <img
-                    src={commonImgURL + form.img}
+                    src={form.img !== '' ? commonImgURL + form.img : noImage}
                     className='formImg'
                     alt={`${form.formName}の画像`}
+                    width={96}
+                    height={96}
                     loading='lazy' // 表示されるまで読み込まない
                     decoding='async' // 裏で準備するからメイン処理を邪魔しない
                   />
@@ -68,69 +87,8 @@ const ModalVariation = ({
               </li>
             ))}
           </ul>
-        </React.Fragment>
-      );
-    } else if (variations.length > 0) {
-      return (
-        <ul className='groupVariation'>
-          {variations.map((variation, varIndex) => (
-            <li key={varIndex}>
-              <figure className='form' data-id={variation.id}>
-                <figcaption className='formName'>
-                  {variation.formName}
-                </figcaption>
-                <img
-                  src={
-                    variation.img !== ''
-                      ? commonImgURL + variation.img
-                      : noImage
-                  }
-                  alt={`${variation.formName}の画像`}
-                  className='formImg'
-                  loading='lazy' // 表示されるまで読み込まない
-                  decoding='async' // 裏で準備するからメイン処理を邪魔しない
-                />
-              </figure>
-            </li>
-          ))}
-        </ul>
-      );
-    } else if (forms.length > 0) {
-      return (
-        <ul className='groupForm'>
-          {forms.map((form, formIndex) => (
-            <li key={formIndex}>
-              <figure className='form' data-id-form={form.order}>
-                <figcaption className='formName'>{form.formName}</figcaption>
-                <img
-                  src={form.img !== '' ? commonImgURL + form.img : noImage}
-                  className='formImg'
-                  alt={`${form.formName}の画像`}
-                  loading='lazy' // 表示されるまで読み込まない
-                  decoding='async' // 裏で準備するからメイン処理を邪魔しない
-                />
-              </figure>
-            </li>
-          ))}
-        </ul>
-      );
-    } else {
-      return null;
-    }
-  };
-
-  // 描画部分
-  //  別フォームがあるか先に確認してから描画
-  const variationContent: React.ReactNode | null = setVariation(variation);
-
-  // 中身が空ならここで終わり
-  if (!variationContent) return null;
-
-  // 中身があったら描画
-  return (
-    <section className='variation maskingTapeStyleBase'>
-      <h3 className='variationTitle title maskingTapeStyleTitle'>別フォーム</h3>
-      <div className='variationDetail'>{variationContent}</div>
+        )}
+      </div>
     </section>
   );
 };

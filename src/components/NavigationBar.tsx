@@ -4,7 +4,7 @@ import type {
   MainModalHandle,
 } from '../utilities/types/typesUtility';
 import { storageAvailable } from '../utilities/function/utilityFunction';
-import logo from '../img/title.png';
+import logo from '../img/title.svg';
 
 // アイコン
 import { FaSearch } from 'react-icons/fa';
@@ -101,48 +101,59 @@ function NavigationBar({
     <div className='headArea'>
       <header id='navigation' className='navArea'>
         <h1>
-          <img className='titleLogo' src={logo} alt='読む！' />ポケモン図鑑
+          <figure>
+            <img
+              className='titleLogo'
+              src={logo}
+              alt='読む！'
+              width={300}
+              height={111}
+            />
+            <figcaption className='visually-hidden'>
+              ポケくらべ Comparing Pokedex
+            </figcaption>
+          </figure>
         </h1>
       </header>
       {/* 主要操作・ナビゲーション機能 */}
-      <nav className='navActions' aria-label="メイン操作">
-      {isLsAvailable ? (
+      <nav className='navActions' aria-label='メイン操作'>
+        {isLsAvailable ? (
+          <button
+            className='refreshIcon icon'
+            type='button'
+            aria-label='再読み込み'
+            onClick={handleChangeRefresh}
+          >
+            <span className='iconImage'>
+              <TbRefresh />
+            </span>
+            <span className='iconText'>data</span>
+          </button>
+        ) : (
+          <></>
+        )}
         <button
-          className='refreshIcon icon'
+          className='changeDisplayIcon icon'
+          onClick={handleChangeDisplayType}
           type='button'
-          aria-label='再読み込み'
-          onClick={handleChangeRefresh}
+          aria-label='表示形式切り替え'
         >
           <span className='iconImage'>
-            <TbRefresh />
+            {viewSettings.displayType ? <FaList /> : <MdGridView />}
           </span>
-          <span className='iconText'>data</span>
+          <span className='iconText'>view</span>
         </button>
-      ) : (
-        <></>
-      )}
-      <button
-        className='changeDisplayIcon icon'
-        onClick={handleChangeDisplayType}
-        type='button'
-        aria-label='表示形式切り替え'
-      >
-        <span className='iconImage'>
-          {viewSettings.displayType ? <FaList /> : <MdGridView />}
-        </span>
-        <span className='iconText'>view</span>
-      </button>
-      <button
-        className={`searchIcon icon ${isBgLoading ? 'disabled' : ''}`}
-        aria-disabled={isBgLoading} // バックグラウンドでデータ取得中の場合はクリック不可
-        aria-label='検索'
-        type='button'
-        onClick={handleChangeSearch}
-      >
-        <span className='iconImage'>
-          <FaSearch />
-        </span>
-        <span className='iconText'>search</span>
+        <button
+          className={`searchIcon icon ${isBgLoading ? 'disabled' : ''}`}
+          aria-disabled={isBgLoading} // バックグラウンドでデータ取得中の場合はクリック不可
+          aria-label='検索'
+          type='button'
+          onClick={handleChangeSearch}
+        >
+          <span className='iconImage'>
+            <FaSearch />
+          </span>
+          <span className='iconText'>search</span>
         </button>
       </nav>
       <div className='showItemsNumber'>

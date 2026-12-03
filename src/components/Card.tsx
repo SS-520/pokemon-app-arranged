@@ -49,6 +49,8 @@ const RenderImg = ({ pokemon }: CardProps): React.ReactNode => {
         className='cardImg'
         src={commonImgURL + pokemon.img}
         alt={pokemon.name}
+        width={475}
+        height={475}
         loading='lazy' // 表示されるまで読み込まない
         decoding='async' // 裏で準備するからメイン処理を邪魔しない
       />
@@ -56,7 +58,17 @@ const RenderImg = ({ pokemon }: CardProps): React.ReactNode => {
   } else {
     // 画像URL：null
     // 名前：null
-    return <img className='cardImg' src={noImage} alt='画像無し' loading='lazy' decoding='async'/>;
+    return (
+      <img
+        className='cardImg'
+        src={noImage}
+        alt='画像無し'
+        width={475}
+        height={475}
+        loading='lazy'
+        decoding='async'
+      />
+    );
   }
 };
 
@@ -77,9 +89,9 @@ const RenderTypes = ({ pokemon }: CardProps): React.ReactNode => {
   if (pokemon.type) {
     // タイプ別に画像表示
     //  タイプの数に分mapでループ処理して返す（複合タイプ）
-    return <TypeBadges typeNumbers={pokemon.type} /> 
+    return <TypeBadges typeNumbers={pokemon.type} />;
   }
-  
+
   // タイプがない場合
   return null;
 };
