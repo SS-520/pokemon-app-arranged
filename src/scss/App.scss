@@ -1,9 +1,20 @@
 // 各種パーシャルファイルの統合
+@use 'sass:math';
 @use 'mixins'; // ミックスイン集
 @use 'variables'; // 変数読み込み
-@use 'Base'; // 基本スタイル
 
 /* スタイル */
+#root {
+  text-align: center;
+  width: 100%;
+  // 下部のセーフエリア
+  padding-bottom: calc(variables.$paddingBottom + variables.$safeBottom);
+
+  // 配下のリストの初期化
+  .ul {
+    list-style: none;
+  }
+}
 
 // プログレスバー
 .progressContainer {
