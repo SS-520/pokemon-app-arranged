@@ -25,6 +25,10 @@ import {
   initialSearchConditions,
   type SearchConditions,
 } from '../contexts/SearchConditions';
+import {
+  initialKeywordUIState,
+  type KeywordUIState,
+} from '../contexts/KeywordUIState';
 
 interface SearchProps {
   ref: React.Ref<MainModalHandle>;
@@ -41,6 +45,11 @@ const Search = ({ ref }: SearchProps) => {
     initialSearchConditions,
   );
 
+  // 検索可否と連動する情報設定
+  const [keywordUIState, setKeywordUIState] = useState<KeywordUIState>(
+    initialKeywordUIState,
+  );
+
   //
   // 開閉判定の変数設定
   // HTMLDialogElement : <dialog> 要素を操作するメソッド
@@ -53,6 +62,8 @@ const Search = ({ ref }: SearchProps) => {
   const handleResetForm = () => {
     // 条件を初期化
     setCondition(initialSearchConditions);
+    // NG設定も初期化
+    setKeywordUIState(initialKeywordUIState);
   };
 
   /**
@@ -130,6 +141,8 @@ const Search = ({ ref }: SearchProps) => {
           {/* 検索モーダルコンポーネント化したキーワード検索部分をここに */}
           <SearchKeywordFilter
             // 検索時に使う情報値とその変更関数をコンポーネントと連動
+            keywordUIState={keywordUIState}
+            setKeywordUIState={setKeywordUIState}
             keyword={condition.keyword}
             matchType={condition.keywordMatchType}
             onKeywordChange={(newVal: SearchConditions['keyword']) =>
@@ -141,14 +154,6 @@ const Search = ({ ref }: SearchProps) => {
               setCondition((prevType) => ({
                 ...prevType,
                 keywordMatchType: newType,
-              }))
-            }
-            onKeywordAllowed={(
-              newAllowed: SearchConditions['isKeywordAllowed'],
-            ) =>
-              setCondition((prevType) => ({
-                ...prevType,
-                isKeywordAllowed: newAllowed,
               }))
             }
           />
@@ -207,6 +212,7 @@ const Search = ({ ref }: SearchProps) => {
         {/* 検索ボタン */}
         <SearchButton
           condition={condition}
+          isSearchAllowed={keywordUIState.isKeywordAllowed}
           onClose={searchModalClose}
           onReset={handleResetForm}
         />
