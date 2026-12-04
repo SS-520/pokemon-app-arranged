@@ -113,8 +113,8 @@ function NavigationBar({
 
   /* レンダリング結果 */
   return (
-    <div className='headArea'>
-      <header id='navigation' className='navArea'>
+    <header className='headArea'>
+      <div id='navigation' className='navArea'>
         <h1>
           <img
             className='titleLogo'
@@ -124,7 +124,7 @@ function NavigationBar({
             height={111}
           />
         </h1>
-      </header>
+      </div>
       {/* 主要操作・ナビゲーション機能 */}
       <nav className='navActions' aria-label='メイン操作'>
         {isLsAvailable && (
@@ -187,7 +187,7 @@ function NavigationBar({
           <Search ref={searchModalRef} />
         </Suspense>
       )}
-    </div>
+    </header>
   );
 }
 
