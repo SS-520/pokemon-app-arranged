@@ -1,7 +1,26 @@
-import React, { useImperativeHandle, useMemo, useRef, useState } from 'react';
+import React, {
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 // 呼び出し関数・型
 import { type MainModalHandle } from '../utilities/types/typesUtility';
+import { usePokemonData } from '../contexts/PokemonDataContext';
+import {
+  formatUniqueVersionList,
+  groupVersionsByGeneration,
+} from '../utilities/function/utilityFunction';
+import {
+  initialSearchConditions,
+  type SearchConditions,
+} from '../contexts/SearchConditions';
+import {
+  initialKeywordUIState,
+  type KeywordUIState,
+} from '../contexts/KeywordUIState';
 
 // アイコン
 import { IoIosCloseCircleOutline } from 'react-icons/io';
@@ -9,10 +28,8 @@ import { IoMdHelpCircleOutline } from 'react-icons/io';
 
 // CSS呼び出し
 import '../scss/SearchModal.scss';
-import {
-  formatUniqueVersionList,
-  groupVersionsByGeneration,
-} from '../utilities/function/utilityFunction';
+
+// コンポーネント呼び出し
 import SearchKeywordFilter from './searchModalContents/SearchKeywordFilter';
 import SearchGenderFilter from './searchModalContents/SearchGenderFilter';
 import SearchTypeFilter from './searchModalContents/SearchTypeFilter';
@@ -20,11 +37,6 @@ import SearchRegionFilter from './searchModalContents/SearchRegionFilter';
 import SearchVersionFilter from './searchModalContents/SearchVersionFilter';
 import SearchGenerationFilter from './searchModalContents/SearchGenerationFilter';
 import SearchButton from './searchModalContents/SearchButton';
-import { usePokemonData } from '../contexts/PokemonDataContext';
-import {
-  initialSearchConditions,
-  type SearchConditions,
-} from '../contexts/SearchConditions';
 
 interface SearchProps {
   ref: React.Ref<MainModalHandle>;
@@ -41,6 +53,11 @@ const Search = ({ ref }: SearchProps) => {
     initialSearchConditions,
   );
 
+  // 検索可否と連動する情報設定
+  const [keywordUIState, setKeywordUIState] = useState<KeywordUIState>(
+    initialKeywordUIState,
+  );
+
   //
   // 開閉判定の変数設定
   // HTMLDialogElement : <dialog> 要素を操作するメソッド
@@ -53,6 +70,8 @@ const Search = ({ ref }: SearchProps) => {
   const handleResetForm = () => {
     // 条件を初期化
     setCondition(initialSearchConditions);
+    // NG設定も初期化
+    setKeywordUIState(initialKeywordUIState);
   };
 
   /**
@@ -63,6 +82,15 @@ const Search = ({ ref }: SearchProps) => {
       dialogRef.current.close();
     }
   };
+
+  // 初回マウント完了後(Effect)、自動的に検索モーダルを開く
+  useEffect(() => {
+    // <dialog>要素のDOM生成＋そのDOMのステータスがopenになってない⇒開く
+    if (dialogRef.current && !dialogRef.current.open) {
+      dialogRef.current.showModal();
+      dialogRef.current.focus({ preventScroll: true });
+    }
+  }, []);
 
   // useImperativeHandle で 親が子の内部メソッドを呼び出せる
   // useImperativeHandle(プロップスref, 公開関数, アクティブリスト（オプショナル）)
@@ -130,6 +158,8 @@ const Search = ({ ref }: SearchProps) => {
           {/* 検索モーダルコンポーネント化したキーワード検索部分をここに */}
           <SearchKeywordFilter
             // 検索時に使う情報値とその変更関数をコンポーネントと連動
+            keywordUIState={keywordUIState}
+            setKeywordUIState={setKeywordUIState}
             keyword={condition.keyword}
             matchType={condition.keywordMatchType}
             onKeywordChange={(newVal: SearchConditions['keyword']) =>
@@ -141,14 +171,6 @@ const Search = ({ ref }: SearchProps) => {
               setCondition((prevType) => ({
                 ...prevType,
                 keywordMatchType: newType,
-              }))
-            }
-            onKeywordAllowed={(
-              newAllowed: SearchConditions['isKeywordAllowed'],
-            ) =>
-              setCondition((prevType) => ({
-                ...prevType,
-                isKeywordAllowed: newAllowed,
               }))
             }
           />
@@ -207,6 +229,7 @@ const Search = ({ ref }: SearchProps) => {
         {/* 検索ボタン */}
         <SearchButton
           condition={condition}
+          isSearchAllowed={keywordUIState.isKeywordAllowed}
           onClose={searchModalClose}
           onReset={handleResetForm}
         />

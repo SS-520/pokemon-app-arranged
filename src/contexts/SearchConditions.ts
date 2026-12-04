@@ -16,7 +16,6 @@ export interface SearchConditions {
   regions: number[]; // 選択された地方ID一覧
   versions: number[]; // 選択されたバージョンID一覧
   generations: number[]; // 初出世代一覧
-  isKeywordAllowed: boolean; // 検索NG状態かどうか（trueで検索OK）
 }
 
 // 検索条件の初期値
@@ -29,5 +28,4 @@ export const initialSearchConditions: SearchConditions = {
   regions: [],
   versions: [],
   generations: [],
-  isKeywordAllowed: true,
 };

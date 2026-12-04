@@ -6,10 +6,12 @@ import type { LsPokemon } from '../../utilities/types/typesUtility';
 import { usePokemonData } from '../../contexts/PokemonDataContext';
 import { searchPokemon } from '../../utilities/function/searchPokemonFunction';
 import type { SearchConditions } from '../../contexts/SearchConditions';
+import type { KeywordUIState } from '../../contexts/KeywordUIState';
 
 // プロップス型定義
 interface SearchButtonProps {
   condition: SearchConditions;
+  isSearchAllowed: KeywordUIState['isKeywordAllowed'];
   onClose?: () => void; // モーダルを閉じる関数(親コンポーネントで定義済)
   onReset?: () => void; // フォームの選択状態を全初期化する関数
 }
@@ -17,14 +19,12 @@ interface SearchButtonProps {
 // コンポーネント本体
 const SearchButton = ({
   condition,
+  isSearchAllowed,
   onClose,
   onReset,
 }: SearchButtonProps): React.ReactNode => {
   // contextでデータを受け取る
   const { pokemonAllData, pokedexData, setSearchResults } = usePokemonData();
-
-  // 検索OK状態？（キーワードにNGないか）
-  const isSearchAllowed: boolean = condition.isKeywordAllowed;
 
   /* リセットボタン押下処理 */
   const handleResetClick = (): void => {

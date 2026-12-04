@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { lazy, Suspense, useRef, useState } from 'react';
 import type {
   ViewSettings,
   MainModalHandle,
@@ -14,9 +14,12 @@ import { TbRefresh } from 'react-icons/tb';
 
 // スタイル
 import '../scss/NavigationBar.scss';
+import Loading from './Loading';
 
 // 呼び出しコンポーネント
-import Search from './Search';
+// 必要な時に初めて読み込む遅延import対象
+//  ⇒必要になるまで呼ばないので初期ロードが軽くなる
+const Search = lazy(() => import('./Search'));
 
 // プロップスの型定義
 interface NavigationBarProps {
@@ -64,7 +67,9 @@ function NavigationBar({
     window.history.pushState({}, '', url);
   };
 
-  // リフレッシュ時のハンドラ
+  /**
+   *  リフレッシュ時のハンドラ
+   */
   const handleChangeRefresh = (): void => {
     if (
       confirm(
@@ -82,7 +87,12 @@ function NavigationBar({
     }
   };
 
-  // 検索ハンドラ
+  /**
+   *  検索ハンドラ
+   */
+  // 検索モーダルを開いたフラグ（一度trueになったらfalseには戻らない）
+  const [isSearchLoaded, setIsSearchLoaded] = useState(false);
+
   const handleChangeSearch = (event: React.MouseEvent): void => {
     // isBgLoadingがtrueの場合は処理を中断
     if (isBgLoading) {
@@ -90,8 +100,14 @@ function NavigationBar({
       event.preventDefault(); // ブラウザの標準の動きを止める
       alert('バックグラウンドで全データ取得完了後に\n検索可能です');
       return; // 早期に処理を中断
+    }
+
+    // 初回オープン
+    if (!isSearchLoaded) {
+      // 初回：まだ読み込まれていないのでマウントさせる（開く処理は Search 側の useEffect に任せる）
+      setIsSearchLoaded(true);
     } else {
-      // 検索モーダルを表示する（アンマウントせず開くだけ）
+      // 2回目以降のオープン（アンマウントせず開くだけ）
       searchModalRef.current?.showModal();
     }
   };
@@ -172,7 +188,13 @@ function NavigationBar({
         </select>
       </div>
 
-      <Search ref={searchModalRef} />
+      {/* 一度でも開かれたら Suspense 内でマウントし、以降はアンマウントしない */}
+      {/* 読み込み中はローディングコンポーネントを表示 */}
+      {isSearchLoaded && (
+        <Suspense fallback={<Loading />}>
+          <Search ref={searchModalRef} />
+        </Suspense>
+      )}
     </div>
   );
 }

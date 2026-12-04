@@ -1,4 +1,6 @@
 import React, {
+  lazy,
+  Suspense,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -13,14 +15,17 @@ import type {
   MainModalHandle,
 } from '../utilities/types/typesUtility';
 import { showDetail } from '../utilities/function/renderFunction';
+import { usePokemonData } from '../contexts/PokemonDataContext';
 
 // CSS呼び出し
 import {} from '../scss/Contents.scss';
 
 // 呼び出しコンポーネント
-import MainModal from './MainModal';
 import Card from './Card';
-import { usePokemonData } from '../contexts/PokemonDataContext';
+import Loading from './Loading';
+// 必要な時に初めて読み込む遅延import対象
+//  ⇒必要になるまで呼ばないので初期ロードが軽くなる
+const MainModal = lazy(() => import('./MainModal'));
 
 // props定義
 interface ContentsProps {
@@ -168,16 +173,18 @@ function Contents({ displayNum, displayType }: ContentsProps) {
         </Stack>
       </div>
 
-      {/* selectPokemonがnullかで処理分岐*/}
-      {selectPokemon ? (
-        <MainModal
-          ref={modalRef}
-          pokemon={selectPokemon}
-          onClose={() => setSelectPokemon(null)}
-          onSelectPokemon={setSelectPokemon} // Modalの中でポケモンを選択した際にselectPokemonを更新(setSelectPokemon)するための関数を渡す
-          key={selectPokemon.id}
-        />
-      ) : null}
+      {/* selectPokemonがnot nullならモーダル呼ぶ*/}
+      {selectPokemon && (
+        <Suspense fallback={<Loading />}>
+          <MainModal
+            ref={modalRef}
+            pokemon={selectPokemon}
+            onClose={() => setSelectPokemon(null)}
+            onSelectPokemon={setSelectPokemon} // Modalの中でポケモンを選択した際にselectPokemonを更新(setSelectPokemon)するための関数を渡す
+            key={selectPokemon.id}
+          />
+        </Suspense>
+      )}
     </React.Fragment>
   );
 }

@@ -1,6 +1,6 @@
 // キーワード検索
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, type Dispatch, type SetStateAction } from 'react';
 import {
   initialSearchConditions,
   type SearchConditions,
@@ -11,49 +11,54 @@ import {
   FullToHalf,
   isOKSearchString,
 } from '../../utilities/function/utilityFunction';
+import {
+  initialKeywordUIState,
+  type KeywordUIState,
+} from '../../contexts/KeywordUIState';
 
 // propsの型
 interface SearchKeywordFilterProps {
+  keywordUIState: KeywordUIState;
+  setKeywordUIState: Dispatch<SetStateAction<KeywordUIState>>;
   keyword: SearchConditions['keyword'];
   matchType: SearchConditions['keywordMatchType'];
   onKeywordChange: (newKeyword: SearchConditions['keyword']) => void;
   onMatchTypeChange: (
     newMatchType: SearchConditions['keywordMatchType'],
   ) => void;
-  onKeywordAllowed: (newAllowed: SearchConditions['isKeywordAllowed']) => void;
 }
 
 // 本体
 const SearchKeywordFilter = ({
+  keywordUIState,
+  setKeywordUIState,
   keyword,
   matchType,
   onKeywordChange,
   onMatchTypeChange,
-  onKeywordAllowed,
 }: SearchKeywordFilterProps): React.ReactNode => {
   //
-  // キーワード検索の状態管理
-  const defaultPlaceholder = 'フシギダネ ふしぎだね（ひら・カタ対応）';
-  const [keywordPlaceholder, setKeywordPlaceholder] =
-    useState<string>(defaultPlaceholder);
+  // 検索ワード例設定
+  const placeholderMap: {
+    name: string;
+    dexNo: string;
+    form: string;
+  } = {
+    name: 'フシギダネ ふしぎだね（ひら・カタ対応）',
+    dexNo: '1',
+    form: 'アローラ キョダイマックス メガ（ひら・カタ対応）',
+  };
 
   // inputのタイプは番号とそれ以外で決まる
   //  モード切り替え時の再レンダリング時に反映される
   const inputPattern = matchType === 'dexNo' ? '[0-9]*' : undefined;
   const inputMode = matchType === 'dexNo' ? 'numeric' : 'text';
 
-  // NG記号の注意表示
-  const [isNGKeyword, setIsNGKeyword] = useState<boolean>(false); // NGが出たらtrue
-  const [alertText, setAlertText] = useState<string>('');
-
   /**
    * キーワード初期化処理
    */
-  const initializeProcess = (type: 'mode' | 'value'): void => {
-    setIsNGKeyword(false); // 注意表示解除
-    setAlertText(''); // 注意表示初期化
-    onKeywordAllowed(true); // キーワードが空＝NGワードが無いので検索OK
-
+  const initializeKeyword = (type: 'mode' | 'value'): void => {
+    setKeywordUIState(initialKeywordUIState);
     // 検索モードの切り替え時はキーワードの初期化も行う
     if (type === 'mode') {
       onKeywordChange(initialSearchConditions.keyword); // 検索モードを変えたので初期化
@@ -65,19 +70,16 @@ const SearchKeywordFilter = ({
    */
   const changeKeywordMode = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.id === 'searchName') {
-      setKeywordPlaceholder('フシギダネ ふしぎだね（ひら・カタ対応）');
       onMatchTypeChange('name'); // 検索タイプをNameに変更してSearchButtonに渡す情報と連動
-      initializeProcess('mode'); // キーワード・注意を初期化
+      initializeKeyword('mode'); // キーワード・注意を初期化
       //
     } else if (event.target.id === 'searchDexNo') {
-      setKeywordPlaceholder('1');
       onMatchTypeChange('dexNo'); // 検索タイプをdexNoに変更してSearchButtonに渡す情報と連動
-      initializeProcess('mode'); // キーワード・注意を初期化
+      initializeKeyword('mode'); // キーワード・注意を初期化
       //
     } else if (event.target.id === 'searchFormName') {
-      setKeywordPlaceholder('アローラ キョダイマックス メガ（ひら・カタ対応）');
       onMatchTypeChange('form'); // 検索タイプをFormに変更してSearchButtonに渡す情報と連動
-      initializeProcess('mode'); // キーワード・注意を初期化
+      initializeKeyword('mode'); // キーワード・注意を初期化
       //
     }
   };
@@ -89,7 +91,7 @@ const SearchKeywordFilter = ({
     // 検索でOKな文字列かチェック（全削除＝空もOK）
     if (val === '') {
       // 空⇒NG処理のみ初期化して終了
-      initializeProcess('value');
+      initializeKeyword('value');
       return;
     } else if (isOKSearchString(val)) {
       // 中身がある＋第一関門OK!
@@ -102,9 +104,12 @@ const SearchKeywordFilter = ({
         // 半角変換結果は「数字」かな？
         if (isNaN(Number(FullToHalf(convertInputValue)))) {
           // 数字じゃない！→NG処理して終了
-          setAlertText('図鑑番号は数字で入力してください');
-          setIsNGKeyword(true);
-          onKeywordAllowed(false); //検索NGモード
+          setKeywordUIState((prev) => ({
+            ...prev,
+            isNGKeyword: true,
+            isKeywordAllowed: false,
+            alertText: '図鑑番号は数字で入力してください',
+          }));
           return;
         }
       }
@@ -114,17 +119,18 @@ const SearchKeywordFilter = ({
       // onKeywordChange(val);
     } else {
       // NG処理して終了
-      setAlertText(
-        `検索可能な文字列はひらがな/カタカナ/英数字/記号（${allowedSymbols.join(', ')}）です`,
-      );
-      setIsNGKeyword(true);
-      onKeywordAllowed(false); //検索NGモード
+      setKeywordUIState((prev) => ({
+        ...prev,
+        isNGKeyword: true,
+        isKeywordAllowed: false,
+        alertText: `検索可能な文字列はひらがな/カタカナ/英数字/記号（${allowedSymbols.join(', ')}）です`,
+      }));
       return;
     }
 
     // ここまでNG無し（setIsNGKeyword:false）
     // NG処理の初期化
-    initializeProcess('value');
+    initializeKeyword('value');
   };
 
   /**
@@ -220,7 +226,7 @@ const SearchKeywordFilter = ({
           className='searchKeyword'
           type='text'
           aria-label='名前または図鑑番号のキーワード入力'
-          placeholder={`例：${keywordPlaceholder}`}
+          placeholder={`例：${placeholderMap[matchType]}`} // matchTypeの値に合わせて内容を自動選択
           value={keyword}
           pattern={inputPattern}
           inputMode={inputMode}
@@ -228,7 +234,9 @@ const SearchKeywordFilter = ({
           onCompositionStart={handleCompositionStart} // 日本語変換開始時
           onCompositionEnd={handleCompositionEnd} // 日本語変換終了時
         />
-        {isNGKeyword ? <p className='keywordAlert'>{alertText}</p> : null}
+        {keywordUIState.isNGKeyword ? (
+          <p className='keywordAlert'>{keywordUIState.alertText}</p>
+        ) : null}
       </div>
     </section>
   );
