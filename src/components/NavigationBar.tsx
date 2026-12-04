@@ -117,18 +117,13 @@ function NavigationBar({
     <div className='headArea'>
       <header id='navigation' className='navArea'>
         <h1>
-          <figure>
-            <img
-              className='titleLogo'
-              src={logo}
-              alt='読む！'
-              width={300}
-              height={111}
-            />
-            <figcaption className='visually-hidden'>
-              ポケくらべ Comparing Pokedex
-            </figcaption>
-          </figure>
+          <img
+            className='titleLogo'
+            src={logo}
+            alt='ポケくらべ Comparing Pokedex'
+            width={300}
+            height={111}
+          />
         </h1>
       </header>
       {/* 主要操作・ナビゲーション機能 */}
