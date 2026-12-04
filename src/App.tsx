@@ -21,6 +21,7 @@ import Loading from './components/Loading';
 import Contents from './components/Contents';
 import Confirm from './components/Confirm';
 import AppProgressBar from './components/parts/AppProgressBar';
+import Credit from './components/parts/Credit';
 import { PokemonDataProvider } from './contexts/PokemonDataContext';
 
 // コンポーネントメイン記述
@@ -206,6 +207,7 @@ function App() {
         )
       }
       {!isConfirm && <Confirm setIsConfirm={setIsConfirm} />}
+      <Credit />
     </PokemonDataProvider>
   );
 }
