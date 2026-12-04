@@ -80,8 +80,7 @@ function Contents({ displayNum, displayType }: ContentsProps) {
 
   //
   /* カード表示部分の中間処理 */
-  // 描画処理の最適化のためメモ化する
-  const pokemonListContent = useMemo(() => {
+  const pokemonListContent = () => {
     // 表示開始の配列index（配列は0から開始なので-1する）
     const startNum: number = displayNum * (page - 1);
     // 表示終了のindex（配列は0から開始なので-1する）
@@ -104,7 +103,7 @@ function Contents({ displayNum, displayType }: ContentsProps) {
         <Card pokemon={pokemon} />
       </button>
     ));
-  }, [displayPokemonData, page, modalRef, displayNum]);
+  };
 
   /* ページ遷移時の処理 */
   // 前回の表示件数と表示ポケモン群の値を保持して、本当に変わった時だけページ番号を1にリセットする
@@ -145,7 +144,7 @@ function Contents({ displayNum, displayType }: ContentsProps) {
         className={`pokemonCardContainer ${displayType ? 'list' : 'grid'}`}
         id='pokemonCardContainer'
       >
-        {pokemonListContent}
+        {pokemonListContent()}
       </main>
       <div className='btn' id='paging'>
         <Stack className='pagination'>
