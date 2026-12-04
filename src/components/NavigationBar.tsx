@@ -133,7 +133,7 @@ function NavigationBar({
       </header>
       {/* 主要操作・ナビゲーション機能 */}
       <nav className='navActions' aria-label='メイン操作'>
-        {isLsAvailable ? (
+        {isLsAvailable && (
           <button
             className='refreshIcon icon'
             type='button'
@@ -145,8 +145,6 @@ function NavigationBar({
             </span>
             <span className='iconText'>data</span>
           </button>
-        ) : (
-          <></>
         )}
         <button
           className='changeDisplayIcon icon'
