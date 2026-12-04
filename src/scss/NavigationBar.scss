@@ -10,6 +10,7 @@
 
 // スタイル記述
 .headArea {
+  z-index: 10;
   // nav要素はCSS上無効にしたい
   nav {
     display: contents;
