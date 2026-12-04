@@ -8,7 +8,7 @@
 // スタイル記述
 dialog.confirm {
   @include mixins.dialogBase;
-  height: 70vh;
+  height: 80vh;
   width: 80vw;
   margin-top: 12.5vh;
   z-index: 101;

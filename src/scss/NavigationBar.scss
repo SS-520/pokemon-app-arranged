@@ -21,13 +21,13 @@
   display: grid;
   grid-template-columns: auto 1fr repeat(2, auto);
   grid-template-rows: 10vh auto;
-  background-color: variables.$baseRed;
 
-  header#navigation {
+  div.navArea {
     grid-row: 1;
     grid-column: 1/-1;
 
     padding-top: variables.$safeTop;
+    background-color: variables.$baseRed;
 
     h1 {
       height: 100%;
@@ -130,7 +130,7 @@
 
     width: 100%;
     padding: 0px 10px 5px;
-    background-color: #fdf8f6;
+    background-color: #fdf8f6; // メインコンテンツのスクロール時に件数行も非透過する
     text-align: right;
     justify-self: flex-end;
     align-self: center;

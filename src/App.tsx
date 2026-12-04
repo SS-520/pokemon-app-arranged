@@ -20,7 +20,8 @@ import NavigationBar from './components/NavigationBar';
 import Loading from './components/Loading';
 import Contents from './components/Contents';
 import Confirm from './components/Confirm';
-import AppProgressBar from './components/AppProgressBar';
+import AppProgressBar from './components/parts/AppProgressBar';
+import Credit from './components/parts/Credit';
 import { PokemonDataProvider } from './contexts/PokemonDataContext';
 
 // コンポーネントメイン記述
@@ -191,25 +192,22 @@ function App() {
         isBgLoading={isBgLoading}
       />
       <AppProgressBar isBgLoading={isBgLoading} />
-      <div className='App'>
-        {
-          // 変数loadingの状態で画面の表示を変更⇒短いのでifを使用せず３項演算子で済ませる
-          // 条件文 ? trueの処理 : falseの処理
-          // すべてのロードが終わったら表示
-          isMainLoading ||
-          isPokedexLoading ||
-          isAbilityLoading ||
-          !isConfirm ? (
-            <Loading />
-          ) : (
-            <Contents
-              displayNum={viewSettings.displayNum}
-              displayType={viewSettings.displayType}
-            />
-          )
-        }
-        {!isConfirm && <Confirm setIsConfirm={setIsConfirm} />}
-      </div>
+      {
+        // -- mainの内容 -- //
+        // 変数loadingの状態で画面の表示を変更⇒短いのでifを使用せず３項演算子で済ませる
+        // 条件文 ? trueの処理 : falseの処理
+        // すべてのロードが終わったら表示
+        isMainLoading || isPokedexLoading || isAbilityLoading || !isConfirm ? (
+          <Loading />
+        ) : (
+          <Contents
+            displayNum={viewSettings.displayNum}
+            displayType={viewSettings.displayType}
+          />
+        )
+      }
+      {!isConfirm && <Confirm setIsConfirm={setIsConfirm} />}
+      <Credit />
     </PokemonDataProvider>
   );
 }
