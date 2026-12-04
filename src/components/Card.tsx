@@ -1,43 +1,54 @@
 // Cardコンポーネント
 
 import React from 'react';
+import noImage from '../img/noImage.png';
 import type { LsPokemon } from '../utilities/types/typesUtility';
 import { commonImgURL } from '../utilities/dataInfo';
-import '../scss/Card.scss';
-import noImage from '../img/noImage.png';
 import TypeBadges from './common/TypeBadges';
+import '../scss/Card.scss';
 
 // propsの定義
 interface CardProps {
   // Cardが受け取るべきプロパティ名とその型を定義
   pokemon: LsPokemon;
+  onSelect?: () => void; // 関数
 }
 
 /*** @name
  *   @function
  *   @type component
  *   @props pokemon
+ *   @props onSelect
  *  複数回実行（1レンダリングで最大120回）＋処理軽量化のためメモ化処理
  */
-const Card = React.memo(({ pokemon }: CardProps): React.ReactNode => {
+const Card = React.memo(({ pokemon, onSelect }: CardProps): React.ReactNode => {
   return (
-    <div className='card' data-id={pokemon.id.toString()}>
-      <h4>No.{pokemon.pokedex}</h4>
+    <article className='card' data-id={pokemon.id.toString()}>
+      <p className='cardNo'>No.{pokemon.pokedex}</p>
       <RenderImg pokemon={pokemon} />
       <h3 className='cardName'>
-        {pokemon.name}
+        <button
+          type='button'
+          className='pokemonName cardTrigger'
+          aria-label={`${pokemon.name}の詳細をモーダルで表示`}
+          onClick={onSelect}
+        >
+          {pokemon.name}
+        </button>
         <RenderDifferentName pokemon={pokemon} />
       </h3>
       <div className='cardTypes'>
         <RenderTypes pokemon={pokemon} />
       </div>
-    </div>
+    </article>
   );
 });
 
 export default Card;
 
-// 各パーツをコンポーネントとして独立管理
+/**
+ * 各パーツをコンポーネントとして独立管理
+ */
 
 // サムネ画像作成
 const RenderImg = ({ pokemon }: CardProps): React.ReactNode => {
