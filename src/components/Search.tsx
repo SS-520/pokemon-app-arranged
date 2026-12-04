@@ -1,26 +1,18 @@
-import React, { useImperativeHandle, useMemo, useRef, useState } from 'react';
+import React, {
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 // 呼び出し関数・型
 import { type MainModalHandle } from '../utilities/types/typesUtility';
-
-// アイコン
-import { IoIosCloseCircleOutline } from 'react-icons/io';
-import { IoMdHelpCircleOutline } from 'react-icons/io';
-
-// CSS呼び出し
-import '../scss/SearchModal.scss';
+import { usePokemonData } from '../contexts/PokemonDataContext';
 import {
   formatUniqueVersionList,
   groupVersionsByGeneration,
 } from '../utilities/function/utilityFunction';
-import SearchKeywordFilter from './searchModalContents/SearchKeywordFilter';
-import SearchGenderFilter from './searchModalContents/SearchGenderFilter';
-import SearchTypeFilter from './searchModalContents/SearchTypeFilter';
-import SearchRegionFilter from './searchModalContents/SearchRegionFilter';
-import SearchVersionFilter from './searchModalContents/SearchVersionFilter';
-import SearchGenerationFilter from './searchModalContents/SearchGenerationFilter';
-import SearchButton from './searchModalContents/SearchButton';
-import { usePokemonData } from '../contexts/PokemonDataContext';
 import {
   initialSearchConditions,
   type SearchConditions,
@@ -29,6 +21,22 @@ import {
   initialKeywordUIState,
   type KeywordUIState,
 } from '../contexts/KeywordUIState';
+
+// アイコン
+import { IoIosCloseCircleOutline } from 'react-icons/io';
+import { IoMdHelpCircleOutline } from 'react-icons/io';
+
+// CSS呼び出し
+import '../scss/SearchModal.scss';
+
+// コンポーネント呼び出し
+import SearchKeywordFilter from './searchModalContents/SearchKeywordFilter';
+import SearchGenderFilter from './searchModalContents/SearchGenderFilter';
+import SearchTypeFilter from './searchModalContents/SearchTypeFilter';
+import SearchRegionFilter from './searchModalContents/SearchRegionFilter';
+import SearchVersionFilter from './searchModalContents/SearchVersionFilter';
+import SearchGenerationFilter from './searchModalContents/SearchGenerationFilter';
+import SearchButton from './searchModalContents/SearchButton';
 
 interface SearchProps {
   ref: React.Ref<MainModalHandle>;
@@ -74,6 +82,15 @@ const Search = ({ ref }: SearchProps) => {
       dialogRef.current.close();
     }
   };
+
+  // 初回マウント完了後(Effect)、自動的に検索モーダルを開く
+  useEffect(() => {
+    // <dialog>要素のDOM生成＋そのDOMのステータスがopenになってない⇒開く
+    if (dialogRef.current && !dialogRef.current.open) {
+      dialogRef.current.showModal();
+      dialogRef.current.focus({ preventScroll: true });
+    }
+  }, []);
 
   // useImperativeHandle で 親が子の内部メソッドを呼び出せる
   // useImperativeHandle(プロップスref, 公開関数, アクティブリスト（オプショナル）)
