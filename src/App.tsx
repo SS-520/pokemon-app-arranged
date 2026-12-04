@@ -34,7 +34,6 @@ function App() {
   //  null⇒検索前＝全件表示
   const [searchResults, setSearchResults] = useState<LsPokemon[] | null>(null);
 
-
   /** 画面表示 **/
 
   // URLから取得する情報（表示件数）
@@ -158,9 +157,9 @@ function App() {
     }
   }, [isAbilityError, abilityError, refetchAbility]);
 
-
   // 表示するポケモンデータ（検索結果があれば検索結果、なければ全件ポケモンデータ）
-  const displayPokemonData = searchResults !== null ? searchResults : pokemonAllData;
+  const displayPokemonData =
+    searchResults !== null ? searchResults : pokemonAllData;
 
   // 全ポケモンのID検索用Mapを1度だけ作成して使い回す（メモ化/contextで使用）
   const pokemonMap = useMemo(() => {
@@ -169,18 +168,27 @@ function App() {
     );
   }, [pokemonAllData]);
 
-
   // 描画内容
   //  内部呼び出しのコンポーネントにcontextを渡す
   //  ⇒contextのプロバイダーで包んで、contextを使用する
   return (
-    <PokemonDataProvider value={{ pokemonAllData, pokedexData ,abilityData,pokemonMap, searchResults,setSearchResults,displayPokemonData}}>
-        <NavigationBar
-          viewSettings={viewSettings}
-          updateViewSettings={updateViewSettings}
-          isBgLoading={isBgLoading}
-        />
-      <AppProgressBar isBgLoading={isBgLoading}/>
+    <PokemonDataProvider
+      value={{
+        pokemonAllData,
+        pokedexData,
+        abilityData,
+        pokemonMap,
+        searchResults,
+        setSearchResults,
+        displayPokemonData,
+      }}
+    >
+      <NavigationBar
+        viewSettings={viewSettings}
+        updateViewSettings={updateViewSettings}
+        isBgLoading={isBgLoading}
+      />
+      <AppProgressBar isBgLoading={isBgLoading} />
       <div className='App'>
         {
           // 変数loadingの状態で画面の表示を変更⇒短いのでifを使用せず３項演算子で済ませる
@@ -198,7 +206,7 @@ function App() {
             />
           )
         }
-        {isConfirm ? <></> : <Confirm setIsConfirm={setIsConfirm} />}
+        {!isConfirm && <Confirm setIsConfirm={setIsConfirm} />}
       </div>
     </PokemonDataProvider>
   );

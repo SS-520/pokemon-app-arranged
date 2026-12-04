@@ -114,7 +114,6 @@ export const loadPokedexProcess = async (
         currentVersionApiResult.value.count.toString(),
       );
 
-      // console.log({ pokedexData });
       // 図鑑情報を文字列化して保存
       localStorage.setItem('pokedex', JSON.stringify(finalData));
     }
@@ -176,7 +175,7 @@ async function getEachInfo<T>(
   if (getInfoResult.isErr()) {
     return err(getInfoResult.error); // エラーだから返して終了
   }
-  console.log({ getInfoResult });
+  ({ getInfoResult });
 
   // IDリスト抽出
   const searchNum: number[] = getEndID(getInfoResult.value.results);
@@ -235,10 +234,6 @@ async function buildRegionInfoData(
       transformVersion,
       transformVersionGroup,
     ]) => {
-      console.log({ transformPokedex });
-      console.log({ transformRegion });
-      console.log({ transformVersion });
-      console.log({ transformVersionGroup });
       // PokedexData型配列を返す
       return normalizeInfo(
         transformPokedex,

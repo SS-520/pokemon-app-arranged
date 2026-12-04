@@ -95,7 +95,6 @@ export const loadAbilityProcess = async (signal: AbortSignal) => {
         currentAbilityApiResult.value.count.toString(),
       );
 
-      // console.log({ pokedexData });
       // 図鑑情報を文字列化して保存
       localStorage.setItem('ability', JSON.stringify(finalData));
     }
@@ -117,9 +116,7 @@ const normalizeAbility = (getData: AbilityDetail[]): AbilityData[] => {
   // 配列getDataの要素ability１つずつに加工処理
   const result: AbilityData[] = getData.map((ability) => {
     // 日本語名を取得
-    console.log({ ability });
     const tmpName: AbilityDetail['names'] = getJaData(ability.names);
-    console.log({ tmpName });
 
     // 日本語テキストとバージョングループidを取得
     const tmpTextObj: { flavor_text: string; id: number[] }[] = getAllJaData(

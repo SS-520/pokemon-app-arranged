@@ -546,10 +546,6 @@ const getNowPokemonData = async (
   const encountVersionsData: WithId<EncountVersion[]>[] =
     pokemonEncountVersions.value;
 
-  console.log({ encountVersionsData });
-
-  console.log('');
-
   // ※matchで成否の処理後なので、全て成功後の型として扱う
   // 3つのAPIから取得した情報でオブジェクトの配列を作って返す
   return await createBaseData(
@@ -830,7 +826,6 @@ const createBaseData = (
 
       // オプショナルチェイニング記法も有だが手堅い三項演算子で処理
       setName = tmpName && tmpName.length > 0 ? tmpName[0].name : null; // tmpNameは配列扱い＝index:0を指定
-      console.log({ setName });
 
       // 全国図鑑番号を取得
       const tmpPokedex: PokemonSpeciesDetail['pokedex_numbers'] =
@@ -999,8 +994,6 @@ const backgroundFetchAPI = async (
     // コンソールにも表示
     console.warn(`取得失敗したポケモン番号: ${uniqueFailed.join(', ')}`);
   }
-
-  console.log('backgroundFetchAPI finished');
 
   // ローディング終了
   setIsBgLoading(false);

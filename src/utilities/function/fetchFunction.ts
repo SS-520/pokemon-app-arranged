@@ -13,7 +13,10 @@ import type { FetchError } from '../types/typesFetch';
  * @param url リクエストURL
  * @returns fetchの結果を保持する ResultAsync<Response, AppError>
  */
-export function fetchToResultAsync(url: string, signal: AbortSignal): ResultAsync<Response, FetchError> {
+export function fetchToResultAsync(
+  url: string,
+  signal: AbortSignal,
+): ResultAsync<Response, FetchError> {
   // APIを叩いて結果をfetchPromiseに格納
   const fetchPromise = fetch(url, { signal });
 
@@ -24,7 +27,8 @@ export function fetchToResultAsync(url: string, signal: AbortSignal): ResultAsyn
     // ネットワークエラー（Promiseのreject = rejectError）をここで捕捉し、err に変換
 
     // 1. AbortErrorによる強制エラーか確認
-    const isAbortError = rejectError instanceof Error && rejectError.name === 'AbortError';
+    const isAbortError =
+      rejectError instanceof Error && rejectError.name === 'AbortError';
     if (isAbortError) {
       // 強制終了（Abort）の場合は専用のタイプを返す
       return {
@@ -54,28 +58,36 @@ export function fetchToResultAsync(url: string, signal: AbortSignal): ResultAsyn
  *   成功時の型 T は呼び出し元に応じる＝ジェネリクスTで指定する。
  */
 
-export const checkResponseAndParseJson = <T,>(resFetch: Response, url: string): ResultAsync<T, FetchError> => {
+export const checkResponseAndParseJson = <T>(
+  resFetch: Response,
+  url: string,
+): ResultAsync<T, FetchError> => {
   // レスポンスボディを複数回読み取るためにクローンを作成
   const errorResponseClone = resFetch.clone();
 
   // ボディ読み込みを ResultAsync に変換 (非同期処理１)
-  const responseBodyText: ResultAsync<string, FetchError> = ResultAsync.fromPromise(
-    // promiseをResultAsync<成功,失敗>に変換
-    errorResponseClone.text(), // 成功
-    (readEError: unknown): FetchError => ({
-      type: 'BODY_READ_ERROR',
-      message: `レスポンスボディの読み込み中にエラーが発生しました: ${readEError}`,
-      context: { url: url, responseSnippet: '(Body read failed)' },
-    }),
-  );
+  const responseBodyText: ResultAsync<string, FetchError> =
+    ResultAsync.fromPromise(
+      // promiseをResultAsync<成功,失敗>に変換
+      errorResponseClone.text(), // 成功
+      (readEError: unknown): FetchError => ({
+        type: 'BODY_READ_ERROR',
+        message: `レスポンスボディの読み込み中にエラーが発生しました: ${readEError}`,
+        context: { url: url, responseSnippet: '(Body read failed)' },
+      }),
+    );
 
   // チェーン接続でパース処理＋JSON解析して結果をreturn
   return (
     responseBodyText
       // 読み込んだボディテキストを使ってHTTPステータスをチェック
       // 成功時はbodyTextが渡され、失敗時はerr(FetchError)でチェーンが中断
-      .andThen((resultAsyncBodyText: string) => checkHttpErrorStatus(resFetch, resultAsyncBodyText, url))
-      .andThen((resultAsyncBodyText: string) => parseJsonBody<T>(resultAsyncBodyText, url))
+      .andThen((resultAsyncBodyText: string) =>
+        checkHttpErrorStatus(resFetch, resultAsyncBodyText, url),
+      )
+      .andThen((resultAsyncBodyText: string) =>
+        parseJsonBody<T>(resultAsyncBodyText, url),
+      )
   );
 };
 
@@ -89,7 +101,11 @@ export const checkResponseAndParseJson = <T,>(resFetch: Response, url: string): 
  *   @param url: string（APIのURL）
  *   @return ResultAsync<string, FetchError>
  */
-const checkHttpErrorStatus = (resFetch: Response, bodyText: string, url: string): Result<string, FetchError> => {
+const checkHttpErrorStatus = (
+  resFetch: Response,
+  bodyText: string,
+  url: string,
+): Result<string, FetchError> => {
   // レスポンスのステータスがエラーの場合の処理
   if (!resFetch.ok) {
     const httpError: FetchError = {
@@ -118,7 +134,10 @@ const checkHttpErrorStatus = (resFetch: Response, bodyText: string, url: string)
  *   @param url: string（APIのURL）
  *   @return 期待型のT or 失敗のFetchError
  */
-export const parseJsonBody = <T,>(bodyText: string, url: string): Result<T, FetchError> => {
+export const parseJsonBody = <T>(
+  bodyText: string,
+  url: string,
+): Result<T, FetchError> => {
   // Result.fromThrowable の結果を明示的に Result<T, Error> として扱う
   // ※同期処理において例外がおきる可能性がある処理⇒fromThrowableを使用
   const parseResult: Result<T, Error> = Result.fromThrowable(
@@ -155,11 +174,11 @@ export function alertError<T>(result: Result<T, FetchError>): void {
   // そもそもエラー時のみ呼び出されるが、処理の関係上isErrを確定させる
   if (result.isErr() && result.error.type !== 'ABORTED_STOP') {
     // 画面にエラー内容表示
-    console.log(`情報の取得に失敗しました。詳細は以下の通りです。
+    `情報の取得に失敗しました。詳細は以下の通りです。
       \n通信先：${result.error.context?.url},
       \nエラータイプ：${result.error.type},
       \n通信ステータス：${result.error.status},
       \nメッセージ：${result.error.message},
-      \nエラーボディ：${result.error.context?.responseSnippet}`);
+      \nエラーボディ：${result.error.context?.responseSnippet}`;
   }
 }

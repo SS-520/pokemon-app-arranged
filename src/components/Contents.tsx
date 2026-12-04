@@ -69,7 +69,6 @@ function Contents({ displayNum, displayType }: ContentsProps) {
    * @param {number} value 新しいページ番号
    */
   const handleChange = (_event: React.ChangeEvent<unknown>, value: number) => {
-    console.log('start');
     //ページ番号をセット
     setPage(value);
 
@@ -98,12 +97,8 @@ function Contents({ displayNum, displayType }: ContentsProps) {
         key={pokemon.id}
         className='pokemonCard'
         data-id={pokemon.id}
-        onClick={() => showDetail(modalRef, pokemon, setSelectPokemon)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            showDetail(modalRef, pokemon, setSelectPokemon);
-          }
-        }}
+        type='button'
+        onClick={() => showDetail(modalRef, pokemon, setSelectPokemon)} // onKeyDownの処理と統合
         aria-label={`${pokemon.name}の詳細を表示`}
       >
         <Card pokemon={pokemon} />
