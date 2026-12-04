@@ -161,7 +161,9 @@ function App() {
   const displayPokemonData =
     searchResults !== null ? searchResults : pokemonAllData;
 
-  // 全ポケモンのID検索用Mapを1度だけ作成して使い回す（メモ化/contextで使用）
+  // 全ポケモンのID検索用Mapを1度だけ作成して使い回す
+  // contextで使用
+  // 処理が重いため明確にメモ化
   const pokemonMap = useMemo(() => {
     return new Map<number, LsPokemon>(
       (pokemonAllData || []).map((pokemon) => [pokemon.id, pokemon]),
