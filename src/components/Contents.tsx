@@ -98,12 +98,8 @@ function Contents({ displayNum, displayType }: ContentsProps) {
         key={pokemon.id}
         className='pokemonCard'
         data-id={pokemon.id}
-        onClick={() => showDetail(modalRef, pokemon, setSelectPokemon)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            showDetail(modalRef, pokemon, setSelectPokemon);
-          }
-        }}
+        type='button'
+        onClick={() => showDetail(modalRef, pokemon, setSelectPokemon)} // onKeyDownの処理と統合
         aria-label={`${pokemon.name}の詳細を表示`}
       >
         <Card pokemon={pokemon} />
