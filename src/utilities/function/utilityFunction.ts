@@ -71,7 +71,6 @@ export function getLsData<T>(lsName: string): Result<T[], FetchError> {
 
   // パース失敗時の処理はparseJsonBodyが行ってるので省略
   // パース成功時は成功結果をそのまま返す
-  // console.log({ lsData });
 
   return lsData;
 }
@@ -603,8 +602,6 @@ export const formatUniqueVersionList = (
  * ※formatUniqueVersionList()の一部を独立化
  */
 export function convertVersionIdToJapan(versionId: number): number[] {
-  // console.log(versionId);
-
   // グローバル1,2（赤青）を弾く
   //  「無」として空配列を返す
   if (versionId === 1 || versionId === 2) return [];
@@ -618,7 +615,6 @@ export function convertVersionIdToJapan(versionId: number): number[] {
     versionId = 2; // 日本版青
   }
 
-  // console.log(versionId);
   // 結果を配列の要素として返す
   return [versionId];
 }

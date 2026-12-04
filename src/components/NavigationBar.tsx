@@ -96,7 +96,6 @@ function NavigationBar({
   const handleChangeSearch = (event: React.MouseEvent): void => {
     // isBgLoadingがtrueの場合は処理を中断
     if (isBgLoading) {
-      console.log('handleChangeSearch');
       event.preventDefault(); // ブラウザの標準の動きを止める
       alert('バックグラウンドで全データ取得完了後に\n検索可能です');
       return; // 早期に処理を中断

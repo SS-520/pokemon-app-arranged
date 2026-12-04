@@ -63,8 +63,6 @@ export const loadModalData = async (
     allData,
   );
 
-  // console.log({ result, mergeResult });
-
   return { result, mergeResult };
 };
 
@@ -89,7 +87,8 @@ export const fetchDetails = async (
   | undefined
 > => {
   // ⇒ポケモンAPIから最新データを取得（基本情報）
-  const pokemonDetails: Result<PokemonDetail[], FetchError> = await getPokemonData<PokemonDetail>([pokemon.id], 'pokemon', signal);
+  const pokemonDetails: Result<PokemonDetail[], FetchError> =
+    await getPokemonData<PokemonDetail>([pokemon.id], 'pokemon', signal);
   // 一連のfetch中のエラーここで最終処理
   if (pokemonDetails.isErr()) {
     // 画面にエラー内容表示
@@ -101,7 +100,12 @@ export const fetchDetails = async (
 
   //
   // ⇒ポケモンAPIから最新データを取得（種類別情報）
-  const pokemonSpeciesResult: Result<PokemonSpeciesDetail[], FetchError> = await getPokemonData<PokemonSpeciesDetail>([pokemon.sp], 'pokemon-species', signal);
+  const pokemonSpeciesResult: Result<PokemonSpeciesDetail[], FetchError> =
+    await getPokemonData<PokemonSpeciesDetail>(
+      [pokemon.sp],
+      'pokemon-species',
+      signal,
+    );
   if (pokemonSpeciesResult.isErr()) {
     // 画面にエラー内容表示
     alertError(pokemonSpeciesResult);
@@ -112,7 +116,12 @@ export const fetchDetails = async (
 
   //
   // ⇒ポケモンAPIから最新データを取得（形態別情報）
-  const pokemonFormResult: Result<FormsDetail[], FetchError> = await getPokemonData<FormsDetail>(getEndID(pokemonDetail.forms), 'pokemon-form', signal);
+  const pokemonFormResult: Result<FormsDetail[], FetchError> =
+    await getPokemonData<FormsDetail>(
+      getEndID(pokemonDetail.forms),
+      'pokemon-form',
+      signal,
+    );
   // 一連のfetch中のエラーここで最終処理
   if (pokemonFormResult.isErr()) {
     // 画面にエラー内容表示
@@ -124,7 +133,12 @@ export const fetchDetails = async (
 
   //
   // ⇒ポケモンAPIから最新データを取得（進化情報）
-  const pokemonEvoChainResult: Result<EvoChainDetail[], FetchError> = await getPokemonData<EvoChainDetail>(getEndID([pokemonSpecies.evolution_chain]), 'evolution-chain', signal);
+  const pokemonEvoChainResult: Result<EvoChainDetail[], FetchError> =
+    await getPokemonData<EvoChainDetail>(
+      getEndID([pokemonSpecies.evolution_chain]),
+      'evolution-chain',
+      signal,
+    );
   // 一連のfetch中のエラーここで最終処理
   if (pokemonEvoChainResult.isErr()) {
     // 画面にエラー内容表示
@@ -133,7 +147,6 @@ export const fetchDetails = async (
   }
   // 1体ずつのデータなのでindex0を取得した非配列に格納
   const pokemonEvoChain: EvoChainDetail = pokemonEvoChainResult.value[0];
-
 
   return {
     pokemonDetail,
@@ -170,18 +183,11 @@ export const mergePokemonDetails = (
   abilityCurrent: AbilityData[],
   allData: LsPokemon[],
 ): RenderObj => {
-  // console.log({ pokemon });
-  // console.log({ pokedexCurrent });
-  // console.log({ abilityCurrent });
   // fetchResultの中身を分離
   const detail: PokemonDetail = fetchResult.pokemonDetail;
   const species: PokemonSpeciesDetail = fetchResult.pokemonSpecies;
   const forms: FormsDetail[] = fetchResult.pokemonForms;
   const evoChain: EvoChainDetail = fetchResult.pokemonEvoChain;
-  // console.log({ detail });
-  // console.log({ species });
-  // console.log({ forms });
-  // console.log({ evoChain });
 
   // オスメス・色違いの画像整理
   const imgObj: ImageObj = formatGenderImg(detail.sprites);
@@ -190,13 +196,26 @@ export const mergePokemonDetails = (
   const pokedexObj: PokedexObj = setVersion(pokemon, pokedexCurrent);
 
   // 特性
-  const abilityObj: AbilityObj[] = setAbility(detail.abilities, abilityCurrent, pokedexCurrent).flat();
+  const abilityObj: AbilityObj[] = setAbility(
+    detail.abilities,
+    abilityCurrent,
+    pokedexCurrent,
+  ).flat();
 
   // 解説文取得
-  const flavorObj: FlavorObj[] = setFlavorText(species.flavor_text_entries, pokedexCurrent);
+  const flavorObj: FlavorObj[] = setFlavorText(
+    species.flavor_text_entries,
+    pokedexCurrent,
+  );
 
   // 各種形態
-  const variationFormObj: DiffFormsObj = setForm(pokemon, species.varieties, forms, detail, allData);
+  const variationFormObj: DiffFormsObj = setForm(
+    pokemon,
+    species.varieties,
+    forms,
+    detail,
+    allData,
+  );
 
   // 進化の流れ
   const evoObj: EvoObj[] = setEvoChain(pokemon, evoChain.chain, allData);
@@ -247,7 +266,10 @@ const formatGenderImg = (sprites: PokemonDetail['sprites']): ImageObj => {
     femaleImg = sprites.front_female;
     shinyImg = sprites.front_shiny;
     shinyFemaleImg = sprites.front_shiny_female;
-  } else if (sprites.other.showdown.front_default && sprites.other.showdown.front_shiny) {
+  } else if (
+    sprites.other.showdown.front_default &&
+    sprites.other.showdown.front_shiny
+  ) {
     // showdownのデータある？（defaultと色違い）
     defaultImg = sprites.other.showdown.front_default;
     femaleImg = sprites.other.showdown.front_female;
@@ -274,25 +296,33 @@ const formatGenderImg = (sprites: PokemonDetail['sprites']): ImageObj => {
    };
  */
 
-const setVersion = (pokemon: LsPokemon, pokedexese: PokedexData[]): PokedexObj => {
-
+const setVersion = (
+  pokemon: LsPokemon,
+  pokedexese: PokedexData[],
+): PokedexObj => {
   /** 該当ポケモンの情報を整理 */
   // 登場バージョンを取得
   const appearanceVersionsNum: number[] = pokemon.region;
 
   // 登場バージョンの概要配列取得
-  const appearanceVersions: PokedexData[] = [...pokedexese].filter((pokedex) => appearanceVersionsNum.includes(pokedex.id));
+  const appearanceVersions: PokedexData[] = [...pokedexese].filter((pokedex) =>
+    appearanceVersionsNum.includes(pokedex.id),
+  );
 
   // 地方名を取得
-  const regionNameDuplication: string[] = [...appearanceVersions].map((version) => {
-    return version.region.name;
-  });
+  const regionNameDuplication: string[] = [...appearanceVersions].map(
+    (version) => {
+      return version.region.name;
+    },
+  );
   // 重複削除（return値1）
   const regionNames: string[] = [...new Set(regionNameDuplication)];
 
   //
   // 該当ポケモンの登場バージョングループを取得
-  const flatVersionGroupsDuplication: PokedexData['vGroup'] = [...appearanceVersions]
+  const flatVersionGroupsDuplication: PokedexData['vGroup'] = [
+    ...appearanceVersions,
+  ]
     .map((version) => {
       return version.vGroup;
     })
@@ -303,7 +333,9 @@ const setVersion = (pokemon: LsPokemon, pokedexese: PokedexData[]): PokedexObj =
 
   /** 全バージョンと、該当ポケモンの情報を整理 */
   // 登場バージョングループidを総取得
-  const versionGroupIdArray: number[] = flatVersionGroupsDuplication.map((vgroup) => vgroup.id);
+  const versionGroupIdArray: number[] = flatVersionGroupsDuplication.map(
+    (vgroup) => vgroup.id,
+  );
   const versionNames = getVersions(pokedexese, versionGroupIdArray);
 
   return {
@@ -332,7 +364,11 @@ const setVersion = (pokemon: LsPokemon, pokedexese: PokedexData[]): PokedexObj =
               }[];
             }[]
  */
-const setAbility = (abilities: PokemonDetail['abilities'], abilityCurrent: AbilityData[], pokedexese: PokedexData[]): AbilityObj[] => {
+const setAbility = (
+  abilities: PokemonDetail['abilities'],
+  abilityCurrent: AbilityData[],
+  pokedexese: PokedexData[],
+): AbilityObj[] => {
   // ポケモンの所持特性の必要情報を抽出
   const formatAbilityData: {
     id: number;
@@ -346,7 +382,9 @@ const setAbility = (abilities: PokemonDetail['abilities'], abilityCurrent: Abili
 
   // ポケモンの特性情報と合致する特性情報を取得
   // 量が多いのでMap変換して捜査しやすくする
-  const abilityMap: Map<number, AbilityData> = new Map([...abilityCurrent].map((abi) => [abi.id, abi]));
+  const abilityMap: Map<number, AbilityData> = new Map(
+    [...abilityCurrent].map((abi) => [abi.id, abi]),
+  );
 
   // 対象ポケモンの特性を全特性データから抽出
   // ※結果を配列として扱う
@@ -354,7 +392,9 @@ const setAbility = (abilities: PokemonDetail['abilities'], abilityCurrent: Abili
     .map((data) => {
       // const matchedAbility: AbilityData = abilityMap.get(data.id)!; // 対象は絶対ある
       const matchedAbility: AbilityData = abilityMap.get(data.id)!; // 対象は絶対ある
-      const uniqueAbilityTextes: FlavorInfo[] = mergeText(matchedAbility.flavor_text_entries);
+      const uniqueAbilityTextes: FlavorInfo[] = mergeText(
+        matchedAbility.flavor_text_entries,
+      );
 
       // バージョングループidからバージョン情報も取得して追加
       const formatAbilities: {
@@ -411,7 +451,10 @@ const mergeText = (entries: FlavorInfo[]): FlavorInfo[] => {
       // ・textは既存(exist)のまま
       // 上記2点の処理を行ってmapの情報を上書き
       // Map<重複確認対象string:text,FlavorInfo{text:exist,version_group:更新内容}>
-      map.set(text, { ...exist, version_group: [...exist.version_group, ...entry.version_group] });
+      map.set(text, {
+        ...exist,
+        version_group: [...exist.version_group, ...entry.version_group],
+      });
     } else {
       // mapにテキスト存在してない
       // ⇒新規に登録
@@ -433,7 +476,10 @@ const mergeText = (entries: FlavorInfo[]): FlavorInfo[] => {
     versionNames, // 登場バージョン一覧
    };
  */
-const setFlavorText = (textex: PokemonSpeciesDetail['flavor_text_entries'], pokedexes: PokedexData[]): FlavorObj[] => {
+const setFlavorText = (
+  textex: PokemonSpeciesDetail['flavor_text_entries'],
+  pokedexes: PokedexData[],
+): FlavorObj[] => {
   // フレーバーテキストから日本語のみを抽出
   // 重複テキストはgetAllJaData内で統合・一意化済み
   const jaTextes: {
@@ -452,7 +498,10 @@ const setFlavorText = (textex: PokemonSpeciesDetail['flavor_text_entries'], poke
     })
     .flat();
   // 重複削除（オブジェクトなのでMapを使う）
-  const allVersionMap = new Map<number, PokedexData['vGroup'][number]['version'][number]>();
+  const allVersionMap = new Map<
+    number,
+    PokedexData['vGroup'][number]['version'][number]
+  >();
   [...versionDuplication].forEach((version) => {
     allVersionMap.set(version.id, version);
   });
@@ -491,7 +540,13 @@ const setFlavorText = (textex: PokemonSpeciesDetail['flavor_text_entries'], poke
                 formsResults: DiffForms[];
               }
  */
-const setForm = (pokemon: LsPokemon, variation: PokemonSpeciesDetail['varieties'], forms: FormsDetail[], detail: PokemonDetail, allData: LsPokemon[]): DiffFormsObj => {
+const setForm = (
+  pokemon: LsPokemon,
+  variation: PokemonSpeciesDetail['varieties'],
+  forms: FormsDetail[],
+  detail: PokemonDetail,
+  allData: LsPokemon[],
+): DiffFormsObj => {
   // 形態違いの紹介
   //
   // 処理
@@ -504,7 +559,10 @@ const setForm = (pokemon: LsPokemon, variation: PokemonSpeciesDetail['varieties'
   if (variation.length > 1) {
     // ２つ以上ある前提の処理
     // LsPokemonのIDと照合＋管理idが異なるものだけ抽出
-    const diffFormsSpecies: PokemonSpeciesDetail['varieties'] = variation.filter((variate) => getEndID([variate.pokemon])[0] !== pokemon.id);
+    const diffFormsSpecies: PokemonSpeciesDetail['varieties'] =
+      variation.filter(
+        (variate) => getEndID([variate.pokemon])[0] !== pokemon.id,
+      );
 
     // 別形態の管理idだけ抽出して返す
     const idResults: number[] = diffFormsSpecies.map((form) => {
@@ -515,7 +573,9 @@ const setForm = (pokemon: LsPokemon, variation: PokemonSpeciesDetail['varieties'
     // ピックしたいidを集合（Set）に変換
     const idSet: Set<number> = new Set(idResults);
     // 検索対象オブジェクト配列allDataに対して捜査
-    const searchResult: LsPokemon[] = allData.filter((data) => idSet.has(data.id));
+    const searchResult: LsPokemon[] = allData.filter((data) =>
+      idSet.has(data.id),
+    );
 
     variationResults = searchResult.map((result) => {
       return {
@@ -537,7 +597,9 @@ const setForm = (pokemon: LsPokemon, variation: PokemonSpeciesDetail['varieties'
       } = getJaData(form.form_names)[0];
 
       // 画像
-      const imgUrl = form.sprites.front_default ? form.sprites.front_default.split(commonImgURL)[1] : '';
+      const imgUrl = form.sprites.front_default
+        ? form.sprites.front_default.split(commonImgURL)[1]
+        : '';
 
       // デフォルト名（英名）
       let formDefaultName: string = form.form_name;
@@ -572,7 +634,11 @@ const setForm = (pokemon: LsPokemon, variation: PokemonSpeciesDetail['varieties'
  * @param pokemon:LsPokemon[] ポケモン全基礎データ
  * @returns EvoObj[]
  */
-const setEvoChain = (pokemon: LsPokemon, evoChain: EvoChainDetail['chain'], allData: LsPokemon[]): EvoObj[] => {
+const setEvoChain = (
+  pokemon: LsPokemon,
+  evoChain: EvoChainDetail['chain'],
+  allData: LsPokemon[],
+): EvoObj[] => {
   // 進化の流れの整理
   const result: EvoProcess[] = []; // 結果を入れる箱
   const depts: number = 1; // 階層番号
@@ -580,8 +646,9 @@ const setEvoChain = (pokemon: LsPokemon, evoChain: EvoChainDetail['chain'], allD
   const evoResult: EvoProcess[] = getEvoSpecies(evoChain, depts, result);
 
   // 表示対象の個体情報を取得
-  const mainData: EvoProcess = evoResult.find((result) => getEndID([result.species])[0] === pokemon.sp)!; // pokemonを基にデータ取得⇒絶対ある
-
+  const mainData: EvoProcess = evoResult.find(
+    (result) => getEndID([result.species])[0] === pokemon.sp,
+  )!; // pokemonを基にデータ取得⇒絶対ある
 
   // 各進化の流れを加工・整理
   const processResult: EvoObj[] = evoResult.map((result) => {
@@ -651,7 +718,11 @@ const setEvoChain = (pokemon: LsPokemon, evoChain: EvoChainDetail['chain'], allD
 };
 
 // 進化系統の再帰処理用機能
-function getEvoSpecies(evoData: EvoChainDetail['chain'], depts: number, result: EvoProcess[] = []) {
+function getEvoSpecies(
+  evoData: EvoChainDetail['chain'],
+  depts: number,
+  result: EvoProcess[] = [],
+) {
   // メイン階層にspeciesがある⇒取得
   if (evoData.species) {
     const getInfo: EvoProcess = {

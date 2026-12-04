@@ -69,7 +69,6 @@ function Contents({ displayNum, displayType }: ContentsProps) {
    * @param {number} value 新しいページ番号
    */
   const handleChange = (_event: React.ChangeEvent<unknown>, value: number) => {
-    console.log('start');
     //ページ番号をセット
     setPage(value);
 
