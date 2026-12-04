@@ -20,7 +20,7 @@ import NavigationBar from './components/NavigationBar';
 import Loading from './components/Loading';
 import Contents from './components/Contents';
 import Confirm from './components/Confirm';
-import AppProgressBar from './components/AppProgressBar';
+import AppProgressBar from './components/parts/AppProgressBar';
 import { PokemonDataProvider } from './contexts/PokemonDataContext';
 
 // コンポーネントメイン記述

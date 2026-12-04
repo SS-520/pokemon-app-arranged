@@ -3,8 +3,8 @@
 import React from 'react';
 
 // コンポーネント
-import CompareImagesShiny from '../../components/CompareImagesShiny';
-import CompareImagesAll from '../../components/CompareImagesAll';
+import CompareImagesShiny from '../../components/mainModalContents/CompareImagesShiny';
+import CompareImagesAll from '../../components/mainModalContents/CompareImagesAll';
 import type { ImageObj, LsPokemon } from '../../utilities/types/typesUtility';
 
 // props

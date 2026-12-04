@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import type { ImageObj, LsPokemon } from '../utilities/types/typesUtility';
+import type { ImageObj, LsPokemon } from '../../utilities/types/typesUtility';
 
 // スタイル
-import {} from '../scss/CompareImagesShiny.scss';
+import {} from '../../scss/CompareImagesShiny.scss';
 
 // アイコン
 import { RxCircleBackslash } from 'react-icons/rx';
 import { BsStars } from 'react-icons/bs';
-import ToggleSwitch from './common/ToggleSwitch';
+import ToggleSwitch from '../common/ToggleSwitch';
 
 // propsの型設定
 interface CompareImagesShinyProps {

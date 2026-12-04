@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import type { ImageObj, LsPokemon } from '../utilities/types/typesUtility';
+import type { ImageObj, LsPokemon } from '../../utilities/types/typesUtility';
 
 // スタイル
-import {} from '../scss/CompareImagesAll.scss';
+import {} from '../../scss/CompareImagesAll.scss';
 
 // アイコン
 import { BsStars } from 'react-icons/bs';
 import { IoMdMale, IoMdFemale } from 'react-icons/io';
 import { RxCircleBackslash } from 'react-icons/rx';
-import ToggleSwitch from './common/ToggleSwitch';
+import ToggleSwitch from '../common/ToggleSwitch';
 
 // propsの型設定
 interface CompareImagesAllProps {
