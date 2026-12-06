@@ -1,0 +1,128 @@
+// 設定ファイル読み込み
+@use 'sass:math';
+@use 'mixins'; // ミックスイン集
+@use 'media'; // メディアクエリ読み込み
+@use 'variables'; // 変数読み込み
+
+// レイアウト
+footer {
+  margin: 0 auto;
+  font-size: 0.9rem;
+  background-color: variables.$baseRed;
+  color: variables.$searchWhite;
+
+  padding-left: 2.5vw;
+  padding-right: 2.5vw;
+  // 下部のセーフエリア
+  padding-bottom: calc(variables.$paddingBottom + variables.$safeBottom);
+
+  // PC
+  @include media.media('pc') {
+    font-size: 1.75vh;
+  }
+
+  // aタグ共通
+  a {
+    text-decoration: none; /* 下線を消す */
+    color: variables.$searchWhite;
+    cursor: pointer;
+    font-size: inherit;
+    margin-right: 0.5em;
+  }
+
+  // 連絡先
+  .contact {
+    width: 95vw;
+    margin: 0 auto 10px;
+    padding-top: 10px;
+    font-size: 0.9em;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    address {
+      font-size: initial;
+
+      .qiitaIcon {
+        display: inline;
+        height: 1.2em;
+        width: auto;
+      }
+      .emailIcon {
+        font-size: 1.25em;
+      }
+    }
+  }
+
+  // 権利関係
+  .dataRight {
+    display: inline-block;
+    text-align: start;
+    // PC
+    @include media.media('pc') {
+      width: 1000px;
+      margin: 0 auto;
+    }
+
+    ul {
+      list-style: none;
+
+      li {
+        margin-bottom: 5px;
+        padding-left: 1em;
+        text-indent: -1em;
+        line-height: 1.5;
+
+        &::before {
+          content: '●'; /* discの代わりの中黒 */
+          font-size: 10px;
+          position: relative;
+          left: 0;
+          top: 0;
+          margin-right: 5px; /* 右側の隙間をここで自由にコントロール（例: 2px や 0.2em） */
+        }
+        .spBreak {
+          text-indent: 0;
+          display: inline-block;
+
+          @include media.media('tb') {
+            text-indent: inherit;
+            display: inline;
+          }
+        }
+      }
+      a {
+        font-style: italic;
+        font-weight: bold;
+      }
+    }
+
+    .pokemonAPI {
+      margin-top: 5px;
+      font-size: 0.85em;
+      text-align: start;
+
+      .mainText {
+        margin: 5px;
+        border: 1px solid variables.$searchWhite;
+        padding: 0px 10px;
+        p {
+          margin: 5px auto;
+        }
+
+        ul {
+          list-style: none;
+          padding-left: 1em;
+
+          li {
+            margin: 5px auto;
+            padding-left: 1em;
+            text-indent: -1em;
+          }
+        }
+      }
+    }
+  }
+}

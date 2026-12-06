@@ -7,8 +7,6 @@
 #root {
   text-align: center;
   width: 100%;
-  // 下部のセーフエリア
-  padding-bottom: calc(variables.$paddingBottom + variables.$safeBottom);
 
   // 配下のリストの初期化
   .ul {
