@@ -651,7 +651,7 @@ dialog.mainModal {
     @include media.media(pc) {
       // 進化系統・形態違いの関連ポケモン（クリック可能）
       .evolutionDetail figure.evoPokemon,
-      .variationDetail figure.form {
+      .variationDetail figure.form.enableClick {
         cursor: pointer;
         transition: transform 0.15s ease;
 

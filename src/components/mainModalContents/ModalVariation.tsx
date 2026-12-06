@@ -43,7 +43,7 @@ const ModalVariation = ({
           <ul className='groupVariation'>
             {variations.map((variation, varIndex) => (
               <li key={varIndex}>
-                <figure className='form' data-id={variation.id}>
+                <figure className='form enableClick' data-id={variation.id}>
                   <figcaption className='formName'>
                     {variation.formName}
                   </figcaption>
