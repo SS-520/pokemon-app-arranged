@@ -98,11 +98,8 @@ const SearchTypeFilter = ({
         タイプ
       </h3>
       <div className='areaAppContents typeContents'>
-        <div
-          className='typeMethodSelectArea'
-          role='radiogroup'
-          aria-label='検索対象モード'
-        >
+        <fieldset className='typeMethodSelectArea'>
+          <legend className='visually-hidden'>検索対象モード</legend>
           <label className='method'>
             <input
               type='radio'
@@ -123,7 +120,7 @@ const SearchTypeFilter = ({
             />
             AND検索（複合タイプ）
           </label>
-        </div>
+        </fieldset>
         <div className='selectTypeArea' role='group' aria-label='タイプ選択'>
           {selectTypes()}
         </div>

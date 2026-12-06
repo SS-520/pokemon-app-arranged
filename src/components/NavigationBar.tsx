@@ -126,12 +126,12 @@ function NavigationBar({
         </h1>
       </div>
       {/* 主要操作・ナビゲーション機能 */}
-      <nav className='navActions' aria-label='メイン操作'>
+      <nav className='navActions'>
         {isLsAvailable && (
           <button
             className='refreshIcon icon'
             type='button'
-            aria-label='再読み込み'
+            aria-label='再読み込み' // spanの内容を支援技術でフォロー
             onClick={handleChangeRefresh}
           >
             <span className='iconImage'>
@@ -144,7 +144,7 @@ function NavigationBar({
           className='changeDisplayIcon icon'
           onClick={handleChangeDisplayType}
           type='button'
-          aria-label='表示形式切り替え'
+          aria-label='表示形式切り替え' // spanの内容を支援技術でフォロー
         >
           <span className='iconImage'>
             {viewSettings.displayType ? <FaList /> : <MdGridView />}
@@ -153,8 +153,8 @@ function NavigationBar({
         </button>
         <button
           className={`searchIcon icon ${isBgLoading ? 'disabled' : ''}`}
-          aria-disabled={isBgLoading} // バックグラウンドでデータ取得中の場合はクリック不可
-          aria-label='検索'
+          aria-disabled={isBgLoading} // バックグラウンドでデータ取得中の場合はクリック不可（disabledにするとonClickが動かないのでaria処理）
+          aria-label='検索' // spanの内容を支援技術でフォロー
           type='button'
           onClick={handleChangeSearch}
         >

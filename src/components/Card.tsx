@@ -30,7 +30,6 @@ const Card = React.memo(({ pokemon, onSelect }: CardProps): React.ReactNode => {
         <button
           type='button'
           className='pokemonName cardTrigger'
-          aria-label={`${pokemon.name}の詳細をモーダルで表示`}
           onClick={onSelect}
         >
           {pokemon.name}

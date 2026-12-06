@@ -189,7 +189,8 @@ const SearchKeywordFilter = ({
         名前／図鑑番号
       </h3>
       <div className='areaAppContents keywordContents'>
-        <div role='radiogroup' aria-label='検索対象モード'>
+        <fieldset className='keywordModeGroup'>
+          <legend className='visually-hidden'>検索対象モード</legend>
           <label className='method'>
             <input
               type='radio'
@@ -220,12 +221,14 @@ const SearchKeywordFilter = ({
             />
             フォルム名
           </label>
-        </div>
+        </fieldset>
+        <label className='visually-hidden' htmlFor='searchKeyword'>
+          名前または図鑑番号のキーワード入力
+        </label>
         <input
           id='searchKeyword'
           className='searchKeyword'
           type='text'
-          aria-label='名前または図鑑番号のキーワード入力'
           placeholder={`例：${placeholderMap[matchType]}`} // matchTypeの値に合わせて内容を自動選択
           value={keyword}
           pattern={inputPattern}
@@ -234,6 +237,7 @@ const SearchKeywordFilter = ({
           onCompositionStart={handleCompositionStart} // 日本語変換開始時
           onCompositionEnd={handleCompositionEnd} // 日本語変換終了時
         />
+
         {keywordUIState.isNGKeyword ? (
           <p className='keywordAlert'>{keywordUIState.alertText}</p>
         ) : null}
