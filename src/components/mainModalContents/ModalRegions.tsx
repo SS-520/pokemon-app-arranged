@@ -1,6 +1,5 @@
 // 登場地方セクション
 
-import React from 'react';
 import { formatUniqueRegionList } from '../../utilities/function/utilityFunction';
 
 // 型定義

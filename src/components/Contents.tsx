@@ -91,18 +91,10 @@ function Contents({ displayNum, displayType }: ContentsProps) {
       endNum,
     );
     return currentDisplayData.map((pokemon: LsPokemon) => (
-      // <button
-      //
-      //   className='pokemonCard'
-      //   data-id={pokemon.id}
-      //   type='button'
-      //   onClick={() => showDetail(modalRef, pokemon, setSelectPokemon)} // onKeyDownの処理と統合
-      //   aria-label={`${pokemon.name}の詳細を表示`}
-      // >
       // Cardコンポーネント呼び出し
       <Card
         pokemon={pokemon}
-        onSelect={() => showDetail(modalRef, pokemon, setSelectPokemon)}
+        onSelect={() => showDetail(pokemon, setSelectPokemon)}
         key={pokemon.id} // map処理のkey⇒propsではない
       />
     ));
