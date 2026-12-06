@@ -1,18 +1,22 @@
 {
   "compilerOptions": {
+    /* build情報 */
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "outDir": "./node_modules/.tmp/node-out",
+
+    /* 基本設定 */
     "target": "ES2023",
     "lib": ["ES2023"],
     "module": "ESNext",
     "types": [],
     "skipLibCheck": true,
-    "composite": true,
+    "composite": true, // declarationもtrueになる
     "emitDeclarationOnly": true,
 
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
+    "verbatimModuleSyntax": true, // isolatedModulesの上位互換
     "moduleDetection": "force",
     "noEmit": false, // 型定義ファイルを作成するため
 
@@ -24,5 +28,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts"] // Node.js で動く Vite 設定用
 }

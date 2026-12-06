@@ -1,19 +1,25 @@
 {
   "compilerOptions": {
+    /* build情報 */
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "outDir": "./node_modules/.tmp/app-out",
+
+    /* 基本設定 */
     "target": "ESNext",
     "useDefineForClassFields": true,
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "types": ["vite/client"],
-    "skipLibCheck": true,
-    "composite": true,
+    "skipLibCheck": true, //
+    "composite": true, // declarationもtrueになる
+    // "esModuleInterop": true, // CommonJSライブラリimportしてエラーが出たら有効化
+    // "allowJs": true, // srcに.js/.jsxがあれば有効化
 
     /* Bundler mode */
     "emitDeclarationOnly": true, //noEmitをtrue＋allowImportingTsExtensions有効のため追加
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
+    "verbatimModuleSyntax": true, // isolatedModulesの上位互換
     "moduleDetection": "force",
     "noEmit": false, // 型定義ファイルを作成するため
     "jsx": "react-jsx",
@@ -26,5 +32,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  // "exclude":[],  // src/ の中にテストファイル（*.spec.ts や *.test.ts）を置いて型チェックから外すときに有効化
+  "include": ["src"] // ブラウザで動くアプリ用の設定
 }
