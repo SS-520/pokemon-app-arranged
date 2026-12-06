@@ -3,7 +3,7 @@
 
   "files": [],
   // "compilerOptions": {
-  //   "forceConsistentCasingInFileNames":  true,　// 現行環境ではデフォがtrueなので記述不要
+  //   "forceConsistentCasingInFileNames":  true, // 現行環境ではデフォがtrueなので記述不要
   // },
 
   "references": [
