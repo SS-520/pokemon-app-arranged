@@ -59,16 +59,14 @@ const SearchRegionFilter = ({
 
   // 描画内容
   return (
-    <section
-      className='areaAppBase searchRegionArea'
-      id='searchRegionArea'
-      role='group'
-      aria-labelledby='searchRegionTitle'
-    >
+    <section className='areaAppBase searchRegionArea' id='searchRegionArea'>
       <h3 className='areaAppTitle regionTitle' id='searchRegionTitle'>
         地方
       </h3>
-      <div className='areaAppContents regionContents'>{selectRegions()}</div>
+      <fieldset className='areaAppContents regionContents'>
+        <legend className='visually-hidden'>地方選択</legend>
+        {selectRegions()}
+      </fieldset>
     </section>
   );
 };

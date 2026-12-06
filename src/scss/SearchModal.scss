@@ -14,6 +14,14 @@ dialog.searchModal {
     font-size: 1.75vh;
   }
 
+  // fieldsetのデフォルト設定を解除
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
   // 閉じるボタン
   .modalCloseButton {
     padding: 5px;
@@ -108,6 +116,7 @@ dialog.searchModal {
       // 選択肢部分の共通
       .areaAppContents {
         @include mixins.areaAppContents;
+        text-align: start;
 
         // 背景色（青）
         &.genderContents,

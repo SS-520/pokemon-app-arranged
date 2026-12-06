@@ -17,22 +17,14 @@ const SearchGenderFilter = ({
   onGenderDataChange,
 }: SearchGenderFilterProps): React.ReactNode => {
   return (
-    <section
-      className='areaAppBase searchGenderArea'
-      id='searchGenderArea'
-      role='group'
-      aria-labelledby='searchGenderTitle'
-    >
+    <section className='areaAppBase searchGenderArea' id='searchGenderArea'>
       <h3 className='areaAppTitle genderTitle' id='searchGenderTitle'>
-        <IoMdMale role='img' aria-label='オス' />
-        <IoMdFemale role='img' aria-label='メス' />
-        情報
+        <IoMdMale aria-hidden='true' />
+        <IoMdFemale aria-hidden='true' />
+        <span aria-hidden='true'>情報</span>
       </h3>
-      <div
-        className='areaAppContents genderContents'
-        role='radiogroup'
-        aria-label='性別情報選択'
-      >
+      <fieldset className='areaAppContents genderContents'>
+        <legend className='visually-hidden'>性別情報選択</legend>
         <label className='method'>
           <input
             type='radio'
@@ -57,7 +49,7 @@ const SearchGenderFilter = ({
             name='gender'
             checked={genderData === 'noDiff'}
             onChange={() => onGenderDataChange('noDiff')}
-          />{' '}
+          />
           差分無
         </label>
         <label className='method'>
@@ -67,7 +59,8 @@ const SearchGenderFilter = ({
             checked={genderData === 'maleOnly'}
             onChange={() => onGenderDataChange('maleOnly')}
           />
-          <IoMdMale role='img' aria-label='オス' />
+          <IoMdMale aria-hidden='true' />
+          <span className='visually-hidden'>オス</span>
           のみ
         </label>
         <label className='method'>
@@ -77,7 +70,8 @@ const SearchGenderFilter = ({
             checked={genderData === 'femaleOnly'}
             onChange={() => onGenderDataChange('femaleOnly')}
           />
-          <IoMdFemale role='img' aria-label='メス' />
+          <IoMdFemale aria-hidden='true' />
+          <span className='visually-hidden'>メス</span>
           のみ
         </label>
         <label className='method'>
@@ -87,9 +81,9 @@ const SearchGenderFilter = ({
             checked={genderData === 'unknown'}
             onChange={() => onGenderDataChange('unknown')}
           />
-          不明
+          性別不明
         </label>
-      </div>
+      </fieldset>
     </section>
   );
 };

@@ -67,15 +67,14 @@ const SearchGenerationFilter = ({
     <section
       className='areaAppBase searchGenerationArea'
       id='searchGenerationArea'
-      role='group'
-      aria-labelledby='searchGenerationTitle'
     >
       <h3 className='areaAppTitle generationTitle' id='searchGenerationTitle'>
         初出世代
       </h3>
-      <div className='areaAppContents generationContents'>
+      <fieldset className='areaAppContents generationContents'>
+        <legend className='visually-hidden'>初出世代選択</legend>
         {selectFirstGenerations()}
-      </div>
+      </fieldset>
     </section>
   );
 };

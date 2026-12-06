@@ -97,12 +97,15 @@ const SearchVersionFilter = ({
               );
 
             return (
-              <span
+              <fieldset
                 id={`gene${generation}`}
                 data-generation={generation}
                 className={`generations gene${generation}`}
                 key={Number(generation)}
               >
+                <legend className='visually-hidden'>
+                  第{generation}世代のバージョン選択
+                </legend>
                 <label className='generationNumber method'>
                   第{generation}世代
                   <input
@@ -118,11 +121,7 @@ const SearchVersionFilter = ({
                     } // チェックした時に発火
                   />
                 </label>
-                <span
-                  className='generationGroup'
-                  role='group'
-                  aria-label='バージョン選択'
-                >
+                <div className='generationGroup'>
                   {/* 世代内のオブジェクトでループ */}
                   {generationVersions.map((version) => {
                     // key属性は一番外の要素に付与⇒ループ内の最小の変更でDOMを生成（DOM再利用を促す）
@@ -130,7 +129,7 @@ const SearchVersionFilter = ({
                       <span className='version' key={version.id}>
                         <label
                           data-version={version.id}
-                          className={`versionName method `}
+                          className='versionName method'
                         >
                           {version.name}
                           <input
@@ -144,8 +143,8 @@ const SearchVersionFilter = ({
                       </span>
                     );
                   })}
-                </span>
-              </span>
+                </div>
+              </fieldset>
             );
           },
         )}
@@ -155,12 +154,7 @@ const SearchVersionFilter = ({
 
   // 描画内容
   return (
-    <section
-      className='areaAppBase searchVersionArea'
-      id='searchVersionArea'
-      role='group'
-      aria-labelledby='searchVersionTitle'
-    >
+    <section className='areaAppBase searchVersionArea' id='searchVersionArea'>
       <h3 className='areaAppTitle versionTitle' id='searchVersionTitle'>
         野生出現バージョン
       </h3>
