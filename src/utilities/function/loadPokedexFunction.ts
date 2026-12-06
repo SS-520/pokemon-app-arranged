@@ -12,7 +12,6 @@ import type {
 
 import { fetchInitialData } from './fetchPokemon';
 import {
-  convertVersionIdToJapan,
   getEndID,
   getJaData,
   getLsData,
