@@ -32,6 +32,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  // "exclude":[],  // src/ の中にテストファイル（*.spec.ts や *.test.ts）を置いて型チェックから外すときに有効化
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/setupTests.ts"], // src/ の中のテストファイルは本番ビルドの型チェック対象外
   "include": ["src"] // ブラウザで動くアプリ用の設定
 }
