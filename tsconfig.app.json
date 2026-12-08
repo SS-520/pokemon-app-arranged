@@ -14,6 +14,9 @@
     "composite": true, // declarationもtrueになる
     // "esModuleInterop": true, // CommonJSライブラリimportしてエラーが出たら有効化
     // "allowJs": true, // srcに.js/.jsxがあれば有効化
+    "paths": {
+      "@/*": ["./src/*"] // testsディレクトリのファイル指定用
+    },
 
     /* Bundler mode */
     "emitDeclarationOnly": true, //noEmitをtrue＋allowImportingTsExtensions有効のため追加
@@ -33,5 +36,5 @@
     "noUncheckedSideEffectImports": true
   },
   "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/setupTests.ts"], // src/ の中のテストファイルは本番ビルドの型チェック対象外
-  "include": ["src"] // ブラウザで動くアプリ用の設定
+  "include": ["src", "tests"] // ブラウザで動くアプリ用の設定
 }
