@@ -18,6 +18,7 @@ import {
   storageAvailable,
 } from './utilityFunction';
 import { getPokemonData } from './loadPokemonFunction';
+import { apiURL, pokedexURL } from '../dataInfo';
 
 /***  処理記述 ***/
 
@@ -32,10 +33,6 @@ import { getPokemonData } from './loadPokemonFunction';
 export const loadPokedexProcess = async (
   signal: AbortSignal,
 ): Promise<PokedexData[]> => {
-  // 図鑑・バージョン情報のURL
-  const pokedexURL: string =
-    'https://pokeapi.co/api/v2/version?offset=0&limit=500';
-
   // Pokedexにの最新状況（数値）を取得
   const currentVersionApiResult: Result<OthersAll, FetchError> =
     await fetchInitialData<OthersAll>(pokedexURL, signal);
@@ -166,7 +163,7 @@ async function getEachInfo<T>(
   // 対象情報の全体数取得
   const getInfoResult: Result<OthersAll, FetchError> =
     await fetchInitialData<OthersAll>(
-      `https://pokeapi.co/api/v2/${endPoint}/?offset=0&limit=500`,
+      `${apiURL}${endPoint}/?offset=0&limit=500`,
       signal,
     );
 

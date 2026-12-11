@@ -38,6 +38,7 @@ import {
   isOnlyAlphabet,
   convertVersionIdToJapan,
 } from './utilityFunction';
+import { initialURL } from '../dataInfo';
 
 /***  処理記述 ***/
 
@@ -66,10 +67,6 @@ export const loadPokemonProcess = async (
   setIsBgLoading: setBoolean, // バックグラウンド処理の判定
   signal: AbortSignal,
 ): Promise<LsPokemon[]> => {
-  // 土台になるポケモンAPIのURLを指定
-  const initialURL: string =
-    'https://pokeapi.co/api/v2/pokemon?limit=100000&offset=0';
-
   // APIの最新状況を確認する
   const nowFetchResult: Result<PokemonListResponse, FetchError> =
     await fetchInitialData<PokemonListResponse>(initialURL, signal);

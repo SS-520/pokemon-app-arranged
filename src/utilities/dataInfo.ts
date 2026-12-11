@@ -1,13 +1,30 @@
 // 各種アイテムデータまとめ
 // 頻繁に変わるものじゃないのでAPIの情報を事前にまとめておく
 
-import type { TypeDetails, BallDetails, EggDetails } from './types/typesUtility';
+import type {
+  TypeDetails,
+  BallDetails,
+  EggDetails,
+} from './types/typesUtility';
+
+// ポケモンAPIのURL
+export const apiURL: string = 'https://pokeapi.co/api/v2/';
+
+// 土台になるポケモンAPIのURLを指定
+export const initialURL: string = `${apiURL}pokemon?limit=100000&offset=0`;
+
+// 図鑑・バージョン情報のURL
+export const pokedexURL: string = `${apiURL}version?offset=0&limit=500`;
+
+// 特性情報のURL
+export const abilityURL: string = `${apiURL}ability?offset=0&limit=500`;
 
 // 画像URLの共通部分
 export const commonImgURL: string = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/`;
 
 // タイプ画像の共通部分
-const commonTypeImgURL: string = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/';
+const commonTypeImgURL: string =
+  'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/';
 
 // ボール
 export const balls: BallDetails[] = [

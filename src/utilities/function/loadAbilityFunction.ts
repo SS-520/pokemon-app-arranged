@@ -18,12 +18,9 @@ import {
 } from './utilityFunction';
 import type { AbilityData } from '../types/typesUtility';
 import { getPokemonData } from './loadPokemonFunction';
+import { abilityURL } from '../dataInfo';
 
 export const loadAbilityProcess = async (signal: AbortSignal) => {
-  // 特性情報のURL
-  const abilityURL: string =
-    'https://pokeapi.co/api/v2/ability?offset=0&limit=500';
-
   // 特性情報取得
   const currentAbilityApiResult: Result<OthersAll, FetchError> =
     await fetchInitialData<OthersAll>(abilityURL, signal);
