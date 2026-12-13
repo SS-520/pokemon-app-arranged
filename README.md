@@ -1,100 +1,87 @@
-# 目的
+# ポケモン図鑑アプリ（色違い・オスメス差分特化型）
 
-- Udemy 教材で作ったアプリをブラッシュアップ
-  - 教材成果物：https://github.com/SS-520/pokemon-app
+## 1. 概要・デモ
 
-## コンセプト
+PokeAPIを利用し、ポケモンの「種族の基本情報」「色違い」「オスメス差分」を素早く検索・確認できる図鑑Webアプリです。
+Udemy教材で作成したシンプルな図鑑をベースに、実用性と検索のしやすさを高めるため、設計・UI・パフォーマンスを全面的に見直しました。
 
-暇つぶしに読めるポケモン図鑑
+- **公開URL:** https://ss-520.github.io/pokemon-app-arranged/
+- **ログイン不要**ですぐに操作できます。
+- **元にした教材:** 比較用
+  - URL: https://ss-520.github.io/pokemon-app/
+  - ソースコード: https://github.com/SS-520/pokemon-app
+  <!-- ここにトップ画面や詳細画面のスクリーンショット/GIFを貼ると効果的です -->
 
-## 改造項目
+---
 
-- スタイル
-  - PC のみだったのをモバイル（レスポンシブ）対応
-  - グリッド表示とリスト表示の切り替え
-- 表示件数
-  - 一定の数ずつ任意で切り替え可能にする
-- 検索
-  - タイプ検索
-  - 地方（世代）検索
-- 表示内容
-  - 日本語にする
-  - 雌雄・色違いの画像を見せる
-  - バージョン別の解説を「読める」ようにする
-  - 登場世代（地方）を表示する
+## 2. ターゲットと解決したい課題
 
-# React + TypeScript + Vite
+- **ターゲット:** ポケモンの「色違い」や「オスメス差分」、種族の概要を手軽に調べたいユーザー
+- **課題:** ブラウザでポケモンを検索すると対戦向けの攻略サイトが多くヒットし、見た目や基本データといったシンプルな情報にたどり着きにくい。
+- **解決策:** 対戦用の複雑なデータは載せず、図鑑としての「見やすさ」「検索しやすさ」に特化させました。また、ポケモン好きの友人から「検索項目にオスメス差分がほしい」とフィードバックを受けたため、検索条件にオスメス差分を追加し、詳細画面では色違いとオスメス差分をボタン1つで切り替えられるようにしました。
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+## 3. 使用技術と選定理由
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| カテゴリ       | 技術                     | 選定理由                                                                                                                                                                        |
+| -------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| フレームワーク | React 19 / TypeScript    | 作成当初にシェアが高く、実務での需要も大きかったため採用。TypeScriptでAPIレスポンスや状態の型安全性を確保しています。                                                           |
+| データ取得     | TanStack Query           | 外部API通信におけるローディング・エラー状態の管理をライブラリに委ねることで、自前でのフラグ管理や非同期処理のボイラープレートを削減し、実装をシンプルにするために導入しました。 |
+| エラー処理     | neverthrow               | 例外処理（try-catch）で見通しが悪くなるのを防ぎ、型安全なResult型でエラーを扱うために採用しています。                                                                           |
+| スタイリング   | Sass (SCSS) / MUI        | モバイルファーストでのレスポンシブ設計（スマホ→タブレット→PC）と、一部UIコンポーネントの実装効率化のために使用しています。                                                      |
+| テスト         | Vitest / Testing Library | ロジックとUIの品質を担保するために導入しました。                                                                                                                                |
 
-## React Compiler
+---
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 4. アーキテクチャ・処理フロー
 
-Note: This will impact Vite dev & build performances.
+```mermaid
+flowchart TD
+    User["ユーザー（主にスマホ）"] -->|アクセス| App["App / SPA"]
+    App -->|データ取得・キャッシュ| RQ["TanStack Query (カスタムフック)"]
+    RQ -->|APIリクエスト| PokeAPI["PokeAPI (外部API)"]
+    PokeAPI -->|ポケモン基本情報・画像・種族データ| RQ
+    RQ -->|ローディング中はプログレス表示| UI["一覧画面 / 検索・フィルターUI"]
 
-## Expanding the ESLint configuration
+    User -->|条件指定（名前・タイプ・オスメス差分など）| Filter["検索・フィルタリング処理"]
+    Filter -->|絞り込み結果| UI
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+    User -->|ポケモンを選択| Detail["詳細画面（モーダル/詳細表示）"]
+    Detail -->|ボタン1つで切り替え| Toggle["色違い差分 / オスメス差分 表示切替"]
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **ディレクトリ構成の意図:** `App.tsx` に集中していたデータ取得や副作用の処理をカスタムフック（`src/hook/`）へ切り出し、コンポーネントも用途別に整理しました。人間にもAIにも読みやすいコードを意識した構成です。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+## 5. 開発で工夫した点・苦労した点（トレードオフの記録）
+
+### ① React特有のHookの理解とAIの活用
+
+Hookの挙動や依存配列の扱いで詰まった際は、AIの回答をそのまま使うのではなく、「どのコードが・何のために・どの処理をしているのか」を1行ずつ理解した上で実装しました。
+
+### ② モバイルファーストとパフォーマンス・離脱率対策
+
+スマートフォンからのアクセスを主な利用環境と想定し、CSSはモバイルファーストで構築しました。
+低〜中スペックのスマートフォンでも快適に動くよう、過度な `memo` 化は避け、実機を想定したバランスで最適化しています。また、API通信で待ち時間が発生する箇所にはローディング画面やプログレスバーを表示し、ユーザーが離脱しにくいようにしています。
+
+### ③ アクセシビリティと直感的な操作性
+
+「ユーザーが直感的に『できるだろう』と思う操作ができること」を重視し、スクリーンリーダーなどの支援技術にも対応しました。過剰に `aria-*` 属性を付けるのではなく、`<button type="button">` の標準機能や適切なHTML構造を優先しています。
+
+---
+
+## 6. 今後の展望・今ならこう作る
+
+- **Next.jsの導入:** 今最初から作り直すなら、SSR/SSGやルーティングの最適化を見据えてNext.jsを採用したいです。
+- **テストの拡充:** 境界値やユーザー視点（0件表示・ローディング挙動など）のテストをさらに充実させたいです。
+
+---
+
+## 7. ローカルでの起動方法
+
+```bash
+npm install
+npm run dev
 ```

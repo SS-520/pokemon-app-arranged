@@ -24,7 +24,9 @@ import { parseJsonBody } from './fetchFunction';
 
 export function storageAvailable(type: string): boolean {
   let storage: Storage | null = null;
-  const storageKey = type as 'localStorage' | 'sessionStorage'; // windowが持つことが確定しているキーに限定
+  // windowが持つことが確定しているキーに限定
+  // 本アプリはlocalstrageのみ使用するのでsessionstorageは対象外
+  const storageKey = type as 'localStorage';
   try {
     storage = window[storageKey] as Storage;
     const x = '__storage_test__';

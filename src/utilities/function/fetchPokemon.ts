@@ -2,6 +2,7 @@
 import { errAsync, ok, Result, ResultAsync } from 'neverthrow'; // neverthrowライブラリを読み込み
 import type { FetchError, WithId } from '../types/typesFetch'; // ユーザー定義型を読み込む（type{型}）
 import { fetchToResultAsync, checkResponseAndParseJson } from './fetchFunction';
+import { apiURL } from '../dataInfo';
 
 //
 // 処理記載開始
@@ -111,7 +112,7 @@ export function getPokemonDetail<T>(
   signal: AbortSignal,
   suffix?: string,
 ): ResultAsync<(T | WithId<T>)[], FetchError> {
-  const baseURL: string = `https://pokeapi.co/api/v2/${endPoint}/`;
+  const baseURL: string = `${apiURL}${endPoint}/`;
 
   const pokemonDetails: ResultAsync<T | WithId<T> | null, FetchError>[] =
     runPokedexNumbers.map((number) => {
