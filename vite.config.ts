@@ -2,8 +2,15 @@ import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-// github pagesで公開する際のサブディレクトリ（リポジトリ）名
-const repositoryName = '/pokemon-app-arranged/';
+// Cloudflare Pages ではルート配信なので '/'、GitHub Pages ではサブディレクトリ名を使う
+const isCloudflarePages = process.env.CF_PAGES === '1';
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+
+const base = isCloudflarePages
+  ? '/'
+  : isGitHubPages
+    ? '/pokemon-app-arranged/'
+    : '/';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -12,12 +19,13 @@ export default defineConfig({
     // package.json > scripts > deploy に「gh-pages -d build」の設定がある場合outDirの設定必要
     outDir: 'build',
   },
-  base: repositoryName, // 公開対象のサブディレクトリ名を指定
+  // base: repositoryName, // 公開対象のサブディレクトリ名を指定
+  base,
   plugins: [
     react({
       babel: {
         // reactCompilerを有効にしている箇所↓↓
-        plugins: [['babel-plugin-react-compiler']],
+        plugins: [['babel-plugin-react-compiler'], react()],
         // reactCompilerを有効にしている箇所↑↑
       },
     }),
