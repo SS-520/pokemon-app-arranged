@@ -7,6 +7,7 @@ import type {
 } from '../types/typesUtility';
 import {
   cleanNumber,
+  groupPokedexIdsByRegion,
   halfToFull,
   hiraToKana,
   isOKSearchString,
@@ -65,6 +66,19 @@ export const searchPokemon = (
   condition: SearchConditions,
 ): LsPokemon[] => {
   // 全ポケモンデータから条件に合致するものだけをreturn
+
+  // 検索条件に地方がある
+  // 地方idから図鑑id（pokedexData.id）の配列を取得する
+  let targetRegionPokedexIds: number[] = [];
+  if (condition.regions.length > 0) {
+    // 地域に一致するバージョンid取得
+    const pokedexIdsByRegion = groupPokedexIdsByRegion(pokedexData);
+
+    // condition.regionsのregionId に対して pokedexIdsByRegion[regionId] を参照して平坦化（flat）
+    targetRegionPokedexIds = condition.regions.flatMap(
+      (regionId) => pokedexIdsByRegion[regionId] ?? [],
+    );
+  }
 
   // 検索条件に初出バージョンがある
   // ⇒pokedexDataの処理は共通なので最初にやる
@@ -235,8 +249,10 @@ export const searchPokemon = (
     // ある⇒絞り込み
     if (condition.regions.length > 0) {
       // 検索条件の地方配列の内1つでもポケモンの地方と合致してたらtrue
-      const isMatch: boolean = condition.regions.some((region) =>
-        pokemon.region.includes(region),
+      // 地方配列は最初にtargetRegionPokedexIdsで取得済み
+
+      const isMatch: boolean = targetRegionPokedexIds.some((pokedexId) =>
+        pokemon.region.includes(pokedexId),
       );
 
       // isMatchがfalse ⇒ 条件を不一致。脱落。

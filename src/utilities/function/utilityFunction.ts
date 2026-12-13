@@ -739,3 +739,30 @@ export const isOKSearchString = (str: string): boolean => {
   // 入力文字列はOK？NG？
   return regex.test(str);
 };
+
+/**
+ * 地域に一致するバージョンid取得
+ * @param data: PokedexData[]
+ * @returns Record<number, number[]>
+ */
+export const groupPokedexIdsByRegion = (
+  data: PokedexData[],
+): Record<number, number[]> => {
+  return data.reduce(
+    (accumulator, item) => {
+      const regionId = item.region.id;
+
+      // 対象のregionIdを始めて確認したら空配列作成（push用）
+      if (!accumulator[regionId]) {
+        accumulator[regionId] = [];
+      }
+
+      // 該当地域の配列に図鑑IDを追加
+      accumulator[regionId].push(item.id);
+
+      // 次のループにaccumulatorを引き渡す
+      return accumulator;
+    },
+    {} as Record<number, number[]>,
+  );
+};
