@@ -22,13 +22,14 @@ export default defineConfig({
   // base: repositoryName, // 公開対象のサブディレクトリ名を指定
   base,
   plugins: [
-    react({
-      babel: {
-        // reactCompilerを有効にしている箇所↓↓
-        plugins: [['babel-plugin-react-compiler'], react()],
-        // reactCompilerを有効にしている箇所↑↑
-      },
-    }),
+    [react()],
+    // react({
+    //   babel: {
+    //     // reactCompilerを有効にしている箇所↓↓
+    //     plugins: [['babel-plugin-react-compiler']],
+    //     // reactCompilerを有効にしている箇所↑↑
+    //   },
+    // }),
   ],
   server: {
     port: 3000,
