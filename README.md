@@ -5,7 +5,7 @@
 PokeAPIを利用し、ポケモンの「種族の基本情報」「色違い」「オスメス差分」を素早く検索・確認できる図鑑Webアプリです。
 Udemy教材で作成したシンプルな図鑑をベースに、実用性と検索のしやすさを高めるため、設計・UI・パフォーマンスを全面的に見直しました。
 
-- **公開URL:** https://ss-520.github.io/pokemon-app-arranged/
+- **公開URL:** https://poke-kurabe.pages.dev/
 - **ログイン不要**ですぐに操作できます。
 - **元にした教材:** 比較用
   - URL: https://ss-520.github.io/pokemon-app/
