@@ -5,6 +5,9 @@
 @use 'media'; // メディアクエリ読み込み
 @use 'variables'; // 変数読み込み
 
+// フォント読み込み
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c&family=Petit+Formal+Script&family=Zen+Maru+Gothic&display=swap');
+
 dialog.searchModal {
   @include mixins.dialogBase;
   border: 0;
@@ -86,6 +89,9 @@ dialog.searchModal {
       // タイトル部分
       .areaAppTitle {
         @include mixins.areaAppTitle;
+        font-family:
+          'M PLUS Rounded 1c', 'Zen Maru Gothic', system-ui, Avenir, Helvetica,
+          Arial, sans-serif;
         font-weight: bold;
 
         // 性差・バージョンのタイトルの色（青）
@@ -235,7 +241,7 @@ dialog.searchModal {
 
     button {
       width: 40%;
-      height: 3em;
+      height: 2.25em;
       border: 0;
       border-radius: 3px;
       cursor: pointer;
