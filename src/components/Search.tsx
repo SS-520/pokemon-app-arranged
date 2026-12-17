@@ -24,7 +24,6 @@ import {
 
 // アイコン
 import { IoIosCloseCircleOutline } from 'react-icons/io';
-import { IoMdHelpCircleOutline } from 'react-icons/io';
 
 // CSS呼び出し
 import '../scss/SearchModal.scss';
@@ -151,8 +150,6 @@ const Search = ({ ref }: SearchProps) => {
       <section className='searchSection'>
         <header>
           <h2>検索条件</h2>
-          <IoMdHelpCircleOutline className='helpIcon' />
-          {/* 押下でヘルプモーダル出す */}
         </header>
         <div className='searchContents'>
           {/* 検索モーダルコンポーネント化したキーワード検索部分をここに */}
