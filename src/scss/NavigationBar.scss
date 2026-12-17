@@ -20,7 +20,7 @@
   top: 0;
   display: grid;
   grid-template-columns: auto 1fr repeat(2, auto);
-  grid-template-rows: 10vh auto;
+  grid-template-rows: 8vh auto;
 
   div.navArea {
     grid-row: 1;
@@ -47,11 +47,12 @@
       }
 
       .titleLogo {
-        height: 90%;
+        height: 80%;
         width: auto;
 
         // タブレット用設定
         @include media.media('tb') {
+          height: 90%;
           width: 65%;
         }
       }
