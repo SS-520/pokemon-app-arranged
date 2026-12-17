@@ -126,7 +126,7 @@ button {
     margin: 20px auto;
     display: grid;
     grid-template-columns: 25% 20% 1fr;
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-rows: 2fr 1fr;
     align-items: center;
     justify-content: center;
 
@@ -156,6 +156,10 @@ button {
       }
     }
 
+    .cardNo {
+      font-weight: bold;
+    }
+
     .cardName {
       grid-column: 3;
       grid-row: 1;
@@ -174,17 +178,20 @@ button {
         margin-left: 0;
       }
 
+      .pokemonName {
+        text-align: left;
+      }
+
       .difNm {
         display: inline;
-        font-size: 0.8em;
-        margin-left: 10px;
+        font-size: 0.75em;
       }
     }
 
     .cardTypes {
       grid-column: 2/-1;
       grid-row: 2;
-      margin: 10px;
+      margin: 0 10px;
 
       text-align: left;
 
